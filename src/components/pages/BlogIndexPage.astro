@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate, formatNumber, localePath, pagePath, t, type Locale } from '@/i18n';
+import { getPosts, postSlug } from '@/lib/blog';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.pages.blog;
+const posts = await getPosts(locale);
+---
+
+<BaseLayout locale={locale} title={d.meta.blog.title} description={d.meta.blog.description} hasWaitlist={false}>
+  <PageHero eyebrow={d.nav.blog} title={p.h1} intro={p.intro} />
+
+  <Section>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {posts.map((post, i) => {
+        const href = localePath(locale, `blog/${postSlug(post)}`);
+        return (
+          <li class="reveal card flex flex-col p-7 transition-shadow hover:shadow-soft" data-delay={String(i)}>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(locale, post.data.pubDate)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{formatNumber(locale, post.data.readingMinutes)} {p.minutesRead}</span>
+            </p>
+            <h2 class="mt-3 text-2xl font-bold leading-snug text-balance">
+              <a href={href} class="hover:text-sage-700">{post.data.title}</a>
+            </h2>
+            <p class="mt-3 flex-1 text-slate-700">{post.data.description}</p>
+            <a href={href} class="mt-5 inline-flex items-center gap-1.5 font-semibold text-sage-700 underline-offset-4 hover:underline" aria-label={`${d.cta.readMore}: ${post.data.title}`}>
+              {d.cta.readMore}
+              <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </Section>
+
+  <Section tone="sand" padding="tight">
+    <div class="reveal mx-auto flex max-w-3xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold">{d.final.h2}</h2>
+        <p class="mt-1 text-slate-700">{d.final.sub}</p>
+      </div>
+      <a href={pagePath(locale, 'home') + '#waitlist'} class="btn-primary shrink-0" data-cta="blog_index">{d.cta.primary}</a>
+    </div>
+  </Section>
+</BaseLayout>

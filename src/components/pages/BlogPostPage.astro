@@ -1,0 +1,79 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate, formatNumber, localePath, pagePath, t, type Locale } from '@/i18n';
+import { articleJsonLd, graph } from '@/lib/seo';
+import Section from '@/components/Section.astro';
+
+interface Props {
+  locale: Locale;
+  post: CollectionEntry<'blog'>;
+  slug: string;
+}
+const { locale, post, slug } = Astro.props;
+const d = t(locale);
+const p = d.pages.blog;
+const { Content } = await render(post);
+const site = Astro.site ?? new URL('https://raein.example');
+const path = localePath(locale, `blog/${slug}`);
+const jsonLd = graph(
+  articleJsonLd({
+    headline: post.data.title,
+    description: post.data.description,
+    url: new URL(path, site).href,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: post.data.updatedDate?.toISOString(),
+    locale,
+    author: post.data.author,
+    publisher: d.brandLatin,
+    image: new URL('/social.png', site).href,
+  }),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${post.data.title} — ${d.brand}`}
+  description={post.data.description}
+  ogType="article"
+  jsonLd={jsonLd}
+  hasWaitlist={false}
+>
+  <article>
+    <header class="bg-grain border-b border-slate-900/6">
+      <div class="container-x py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl">
+          <a href={pagePath(locale, 'blog')} class="inline-flex items-center gap-1.5 text-sm font-semibold text-sage-700 underline-offset-4 hover:underline">
+            <svg class="h-4 w-4 rotate-180 rtl:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            {d.cta.backToBlog}
+          </a>
+          <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-5xl">{post.data.title}</h1>
+          <p class="mt-5 text-lg text-slate-700">{post.data.description}</p>
+          <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+            <span>{p.by} {post.data.author}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(locale, post.data.pubDate)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{formatNumber(locale, post.data.readingMinutes)} {p.minutesRead}</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <Section>
+      <div class="prose-raein mx-auto max-w-3xl text-lg">
+        <Content />
+      </div>
+    </Section>
+  </article>
+
+  <Section tone="sand" padding="tight">
+    <div class="reveal mx-auto flex max-w-3xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold">{d.final.h2}</h2>
+        <p class="mt-1 text-slate-700">{d.final.sub}</p>
+      </div>
+      <a href={pagePath(locale, 'home') + '#waitlist'} class="btn-primary shrink-0" data-cta="blog_post">{d.cta.primary}</a>
+    </div>
+  </Section>
+</BaseLayout>

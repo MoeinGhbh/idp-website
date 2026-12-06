@@ -1,0 +1,27 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.pages.privacy;
+---
+
+<LegalLayout
+  locale={locale}
+  title={d.meta.privacy.title}
+  description={d.meta.privacy.description}
+  eyebrow={d.footer.legal}
+  h1={p.h1}
+  intro={p.intro}
+  subtitle={p.updated}
+  sections={p.sections}
+>
+  <div class="mt-10 rounded-2xl border border-slate-900/10 bg-sand-100/70 p-6">
+    <p class="m-0 text-slate-700">{d.consent.body}</p>
+    <button type="button" class="btn-secondary btn-sm mt-4" data-open-consent>{p.manageCookies}</button>
+  </div>
+</LegalLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { LegalSection, Locale } from '@/i18n';
+import PageHero from '@/components/PageHero.astro';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  subtitle?: string;
+  sections: LegalSection[];
+}
+const { locale, title, description, eyebrow, h1, intro, subtitle, sections } = Astro.props;
+
+/** Highlights [PLACEHOLDER: …] tokens so nothing ships unfilled by accident. */
+function segments(text: string): { text: string; placeholder: boolean }[] {
+  return text.split(/(\[PLACEHOLDER:[^\]]*\])/g).filter(Boolean).map((part) => ({ text: part, placeholder: part.startsWith('[PLACEHOLDER:') }));
+}
+---
+
+<BaseLayout locale={locale} title={title} description={description} hasWaitlist={false}>
+  <PageHero eyebrow={eyebrow} title={h1} intro={intro} />
+
+  <section class="py-12 sm:py-16">
+    <div class="container-x">
+      <div class="prose-raein mx-auto max-w-3xl">
+        {subtitle && <p class="text-sm text-slate-500">{segments(subtitle).map((s) => (s.placeholder ? <span class="placeholder-tag">{s.text}</span> : s.text))}</p>}
+        {sections.map((section) => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{segments(paragraph).map((s) => (s.placeholder ? <span class="placeholder-tag">{s.text}</span> : s.text))}</p>
+            ))}
+            {section.items && (
+              <ul>
+                {section.items.map((item) => (
+                  <li>{segments(item).map((s) => (s.placeholder ? <span class="placeholder-tag">{s.text}</span> : s.text))}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

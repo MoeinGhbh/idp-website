@@ -1,0 +1,116 @@
+---
+import { t, type Locale } from '@/i18n';
+import Logo from './Logo.astro';
+
+type Screen = 'path' | 'assessment' | 'goal' | 'mentor' | 'review';
+
+interface Props {
+  locale: Locale;
+  screen: Screen;
+  class?: string;
+  /** Larger frame for the hero. */
+  size?: 'md' | 'lg';
+}
+const { locale, screen, class: className, size = 'md' } = Astro.props;
+const m = t(locale).mockups;
+const width = size === 'lg' ? 'w-[280px] sm:w-[300px]' : 'w-[240px]';
+---
+
+<div class:list={['phone relative shrink-0 select-none', width, className]} aria-hidden="true">
+  <div class="rounded-[2.4rem] border-[6px] border-slate-900 bg-slate-900 shadow-soft">
+    <div class="relative overflow-hidden rounded-[2rem] bg-sand-50" style="aspect-ratio: 9 / 19;">
+      {/* Status bar */}
+      <div class="flex items-center justify-between px-5 pt-3 text-[10px] font-semibold text-slate-700">
+        <span>{m.statusTime}</span>
+        <span class="absolute start-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-slate-900 rtl:translate-x-1/2"></span>
+        <span class="flex gap-1"><i class="block h-2 w-3 rounded-sm bg-slate-700"></i><i class="block h-2 w-2 rounded-full bg-slate-700"></i></span>
+      </div>
+
+      <div class="px-4 pt-5 text-start">
+        {screen === 'path' && (
+          <>
+            <div class="flex items-center gap-2"><Logo size={22} /><span class="text-sm font-bold">{m.path.title}</span></div>
+            <p class="mt-1 text-[11px] text-slate-500">{m.path.subtitle}</p>
+            <div class="mt-5 rounded-2xl bg-white p-3 shadow-card">
+              <svg viewBox="0 0 200 90" class="h-20 w-full" fill="none">
+                <path d="M10 70 C 50 70, 60 20, 100 30 S 160 60, 190 20" stroke="#c9d8ce" stroke-width="6" stroke-linecap="round"></path>
+                <path d="M10 70 C 50 70, 60 20, 100 30" stroke="#587867" stroke-width="6" stroke-linecap="round"></path>
+                <circle cx="10" cy="70" r="6" fill="#587867"></circle>
+                <circle cx="100" cy="30" r="8" fill="#a4583a" stroke="#fff" stroke-width="3"></circle>
+                <circle cx="190" cy="20" r="6" fill="#c9d8ce"></circle>
+              </svg>
+              <ul class="mt-2 space-y-2">
+                {m.path.steps.map((step, i) => (
+                  <li class="flex items-center gap-2 text-[11px]">
+                    <span class:list={['h-4 w-4 shrink-0 rounded-full border-2', i === 0 ? 'border-sage-600 bg-sage-600' : i === 1 ? 'border-terracotta-600' : 'border-slate-300']}></span>
+                    <span class:list={[i === 0 ? 'text-slate-500 line-through' : i === 1 ? 'font-semibold text-slate-900' : 'text-slate-500']}>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="mt-4 rounded-full bg-terracotta-600 py-2.5 text-center text-xs font-semibold text-white">{m.path.next}</div>
+          </>
+        )}
+
+        {screen === 'assessment' && (
+          <>
+            <div class="flex items-center justify-between"><span class="text-sm font-bold">{m.assessment.title}</span><span class="text-[10px] text-slate-500">{m.assessment.progress}</span></div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-sand-200"><div class="h-full w-1/3 rounded-full bg-sage-600"></div></div>
+            <p class="mt-6 text-sm font-semibold leading-snug text-slate-900">{m.assessment.question}</p>
+            <ul class="mt-4 space-y-2">
+              {m.assessment.options.map((option, i) => (
+                <li class:list={['rounded-xl border px-3 py-2.5 text-[11px]', i === 2 ? 'border-sage-600 bg-sage-100 font-semibold text-slate-900' : 'border-slate-900/10 bg-white text-slate-700']}>{option}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {screen === 'goal' && (
+          <>
+            <span class="text-sm font-bold">{m.goal.title}</span>
+            <p class="mt-1 text-[11px] text-slate-500">{m.goal.subtitle}</p>
+            <ul class="mt-5 space-y-2.5">
+              {m.goal.goals.map((goal, i) => (
+                <li class:list={['relative rounded-2xl border p-3 text-[11px]', i === 0 ? 'border-terracotta-600 bg-white font-semibold text-slate-900 shadow-card' : 'border-slate-900/10 bg-white/70 text-slate-700']}>
+                  {goal}
+                  {i === 0 && <span class="absolute end-2 top-2 rounded-full bg-terracotta-100 px-2 py-0.5 text-[9px] font-semibold text-terracotta-700">{m.goal.chosen}</span>}
+                  <div class="mt-2 flex gap-1">{[0, 1, 2, 3].map((j) => <i class:list={['block h-1 flex-1 rounded-full', i === 0 && j < 2 ? 'bg-sage-600' : 'bg-sand-200']}></i>)}</div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {screen === 'mentor' && (
+          <>
+            <div class="flex items-center gap-2">
+              <span class="h-8 w-8 rounded-full bg-sage-200"></span>
+              <span><span class="block text-sm font-bold">{m.mentor.title}</span><span class="block text-[10px] text-slate-500">{m.mentor.status}</span></span>
+            </div>
+            <ul class="mt-5 space-y-2">
+              {m.mentor.messages.map((msg) => (
+                <li class:list={['max-w-[85%] rounded-2xl px-3 py-2 text-[11px] leading-snug', msg.from === 'mentor' ? 'me-auto rounded-es-sm bg-white text-slate-900 shadow-card' : 'ms-auto rounded-ee-sm bg-sage-600 text-white']}>{msg.text}</li>
+              ))}
+            </ul>
+            <div class="mt-4 h-9 rounded-full border border-slate-900/10 bg-white"></div>
+          </>
+        )}
+
+        {screen === 'review' && (
+          <>
+            <div class="flex items-center justify-between"><span class="text-sm font-bold">{m.review.title}</span><span class="rounded-full bg-sand-200 px-2 py-0.5 text-[10px] font-semibold text-slate-700">{m.review.week}</span></div>
+            <div class="mt-4 flex items-end gap-1.5">
+              {[35, 60, 45, 80, 70, 30, 85].map((h) => <i class="block flex-1 rounded-t-md bg-sage-200" style={`height:${h}px`}><i class="block w-full rounded-t-md bg-sage-600" style={`height:${Math.round(h * 0.6)}px`}></i></i>)}
+            </div>
+            <ul class="mt-4 divide-y divide-slate-900/8 rounded-2xl bg-white shadow-card">
+              {m.review.items.map((row) => (
+                <li class="flex items-center justify-between px-3 py-2 text-[11px]"><span class="text-slate-500">{row.label}</span><span class="font-semibold text-slate-900">{row.value}</span></li>
+              ))}
+            </ul>
+            <p class="mt-3 rounded-xl bg-terracotta-100 px-3 py-2 text-[11px] font-semibold text-terracotta-700">{m.review.next}</p>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</div>

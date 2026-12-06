@@ -1,0 +1,44 @@
+---
+import { formatNumber, pagePath, t, type Locale } from '@/i18n';
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+  /** Hide the "learn more" link when rendered on the How It Works page itself. */
+  showLink?: boolean;
+}
+const { locale, showLink = true } = Astro.props;
+const d = t(locale);
+const icons = [
+  'M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-7 18a7 7 0 0 1 14 0',
+  'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-3a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  'M16 11a4 4 0 1 0-8 0m-3 9a7 7 0 0 1 14 0M4 4l2 2m12-2-2 2',
+];
+---
+
+<Section id="how-it-works">
+  <SectionHeading eyebrow={d.how.eyebrow} title={d.how.h2} align="center" />
+  <ol class="mt-12 grid gap-5 md:grid-cols-3">
+    {d.how.steps.map((step, i) => (
+      <li class="reveal card relative p-6 sm:p-7" data-delay={String(i)}>
+        <div class="flex items-center justify-between">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}></path></svg>
+          </span>
+          <span class="text-4xl font-black text-sand-300" aria-hidden="true">{formatNumber(locale, i + 1)}</span>
+        </div>
+        <h3 class="mt-5 text-xl font-bold text-slate-900">{step.title}</h3>
+        <p class="mt-2 leading-relaxed text-slate-700">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+  {showLink && (
+    <p class="reveal mt-8 text-center">
+      <a href={pagePath(locale, 'howItWorks')} class="inline-flex items-center gap-1.5 font-semibold text-sage-700 underline-offset-4 hover:underline">
+        {d.how.link}
+        <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+      </a>
+    </p>
+  )}
+</Section>

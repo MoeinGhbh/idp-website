@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagePath, t, type Locale } from '@/i18n';
+import { faqJsonLd, graph, mobileAppJsonLd, organizationJsonLd } from '@/lib/seo';
+import Hero from '@/components/landing/Hero.astro';
+import Problem from '@/components/landing/Problem.astro';
+import HowItWorks from '@/components/landing/HowItWorks.astro';
+import Walkthrough from '@/components/landing/Walkthrough.astro';
+import Benefits from '@/components/landing/Benefits.astro';
+import Trust from '@/components/landing/Trust.astro';
+import FaqPreview from '@/components/landing/FaqPreview.astro';
+import FinalCta from '@/components/landing/FinalCta.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const site = Astro.site ?? new URL('https://raein.example');
+const pageUrl = new URL(pagePath(locale, 'home'), site).href;
+const jsonLd = graph(
+  organizationJsonLd({ name: d.brandLatin, url: site.href, logo: new URL('/mark.svg', site).href }),
+  mobileAppJsonLd({ name: d.brand, description: d.meta.home.description, url: pageUrl, locale, waitlistUrl: pageUrl + '#waitlist' }),
+  faqJsonLd(d.faq.items),
+);
+---
+
+<BaseLayout locale={locale} title={d.meta.home.title} description={d.meta.home.description} jsonLd={jsonLd}>
+  <Hero locale={locale} />
+  <Problem locale={locale} />
+  <HowItWorks locale={locale} />
+  <Walkthrough locale={locale} />
+  <Benefits locale={locale} />
+  <Trust locale={locale} />
+  <FaqPreview locale={locale} />
+  <FinalCta locale={locale} />
+</BaseLayout>

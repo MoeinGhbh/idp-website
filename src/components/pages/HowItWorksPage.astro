@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatNumber, t, type Locale } from '@/i18n';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import PhoneMockup from '@/components/PhoneMockup.astro';
+import FinalCta from '@/components/landing/FinalCta.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.pages.howItWorks;
+const screens = ['assessment', 'goal', 'mentor'] as const;
+---
+
+<BaseLayout locale={locale} title={d.meta.howItWorks.title} description={d.meta.howItWorks.description}>
+  <PageHero eyebrow={d.nav.howItWorks} title={p.h1} intro={p.intro} />
+
+  {p.steps.map((step, i) => (
+    <Section tone={i % 2 === 1 ? 'sand' : 'plain'}>
+      <div class:list={['grid items-center gap-10 lg:grid-cols-2', i % 2 === 1 && 'lg:[&>*:first-child]:order-2']}>
+        <div class="reveal">
+          <span class="text-5xl font-black text-sand-300" aria-hidden="true">{formatNumber(locale, i + 1)}</span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight">{step.title}</h2>
+          <p class="mt-4 text-lg leading-relaxed text-slate-700">{step.body}</p>
+          <ul class="mt-6 space-y-3">
+            {step.details.map((detail) => (
+              <li class="flex items-start gap-3 text-slate-700">
+                <svg class="mt-1 h-5 w-5 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="reveal flex justify-center" data-delay="1">
+          <PhoneMockup locale={locale} screen={screens[i]!} />
+        </div>
+      </div>
+    </Section>
+  ))}
+
+  <Section tone="sage" padding="tight">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-balance">{p.differs.h2}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-slate-700">{p.differs.body}</p>
+    </div>
+  </Section>
+
+  <FinalCta locale={locale} placement="how_it_works" />
+</BaseLayout>

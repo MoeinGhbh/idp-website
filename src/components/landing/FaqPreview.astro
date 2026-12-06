@@ -1,0 +1,27 @@
+---
+import { pagePath, t, type Locale } from '@/i18n';
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+---
+
+<Section id="faq">
+  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <SectionHeading eyebrow={d.faq.eyebrow} title={d.faq.h2} body={d.faq.intro} />
+      <a href={pagePath(locale, 'faq')} class="reveal mt-6 inline-flex items-center gap-1.5 font-semibold text-sage-700 underline-offset-4 hover:underline">
+        {d.cta.seeAllFaq}
+        <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div class="reveal" data-delay="1">
+      <FaqAccordion items={d.faq.items} group="landing-faq" />
+    </div>
+  </div>
+</Section>

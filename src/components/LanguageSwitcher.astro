@@ -1,0 +1,23 @@
+---
+import { localeLabel, otherLocale, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  alternate: string;
+  class?: string;
+}
+const { locale, alternate, class: className } = Astro.props;
+const other = otherLocale(locale);
+---
+
+<a
+  href={alternate}
+  hreflang={other}
+  lang={other}
+  dir={other === 'fa' ? 'rtl' : 'ltr'}
+  class:list={['inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-900/5 hover:text-slate-900', className]}
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+  <span>{other === 'en' ? 'EN' : 'FA'}</span>
+  <span class="sr-only">— {localeLabel[other]}</span>
+</a>

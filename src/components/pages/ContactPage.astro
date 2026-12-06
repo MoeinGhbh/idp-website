@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { t, type Locale } from '@/i18n';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import Placeholder from '@/components/Placeholder.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.pages.contact;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
+const icons = {
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  people: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-9 10a5 5 0 0 1 10 0',
+  press: 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h4',
+};
+const cards = [
+  { ...p.email, icon: icons.mail, subject: '' },
+  { ...p.mentors, icon: icons.people, subject: locale === 'fa' ? 'درخواست منتوری' : 'Mentor application' },
+  { ...p.press, icon: icons.press, subject: locale === 'fa' ? 'رسانه و همکاری' : 'Press / partnership' },
+];
+const mailto = (subject: string) => (email ? `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}` : undefined);
+---
+
+<BaseLayout locale={locale} title={d.meta.contact.title} description={d.meta.contact.description} hasWaitlist={false}>
+  <PageHero eyebrow={d.nav.contact} title={p.h1} intro={p.intro} />
+
+  <Section>
+    <ul class="grid gap-5 md:grid-cols-3">
+      {cards.map((card, i) => (
+        <li class="reveal card flex flex-col p-6" data-delay={String(i)}>
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={card.icon}></path></svg>
+          </span>
+          <h2 class="mt-5 text-xl font-bold">{card.title}</h2>
+          <p class="mt-2 flex-1 text-slate-700">{card.body}</p>
+          <p class="mt-5">
+            {email ? (
+              <a href={mailto(card.subject)} class="font-semibold text-sage-700 underline underline-offset-4" dir="ltr" data-no-utm>{email}</a>
+            ) : (
+              <Placeholder label={p.email.placeholder} />
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="reveal mt-8 text-center text-sm text-slate-500">{p.responseNote}</p>
+  </Section>
+</BaseLayout>

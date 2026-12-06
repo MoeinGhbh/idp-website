@@ -1,0 +1,69 @@
+---
+import { pagePath, t, type Locale } from '@/i18n';
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  alternate: string;
+}
+const { locale, alternate } = Astro.props;
+const d = t(locale);
+const year = new Date().getFullYear();
+const product = [
+  { href: pagePath(locale, 'howItWorks'), label: d.nav.howItWorks },
+  { href: pagePath(locale, 'mentors'), label: d.nav.mentors },
+  { href: pagePath(locale, 'pricing'), label: d.nav.pricing },
+  { href: pagePath(locale, 'faq'), label: d.nav.faq },
+  { href: pagePath(locale, 'blog'), label: d.nav.blog },
+];
+const company = [{ href: pagePath(locale, 'contact'), label: d.nav.contact }];
+const legal = [
+  { href: pagePath(locale, 'privacy'), label: d.nav.privacy },
+  { href: pagePath(locale, 'impressum'), label: d.nav.impressum },
+];
+const linkClass = 'text-sm text-slate-700 transition-colors hover:text-slate-900';
+---
+
+<footer class="border-t border-slate-900/8 bg-sand-100/60">
+  <div class="container-x py-12">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <a href={pagePath(locale, 'home')} class="inline-flex items-center gap-2.5 font-bold text-slate-900">
+          <Logo size={30} />
+          <span class="text-lg">{d.brand}</span>
+        </a>
+        <p class="mt-3 max-w-xs text-sm text-slate-700">{d.tagline}</p>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">{d.footer.language}</span>
+          <LanguageSwitcher locale={locale} alternate={alternate} />
+        </div>
+      </div>
+
+      <nav aria-label={d.nav.footerNav}>
+        <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{d.footer.product}</h2>
+        <ul class="space-y-2">{product.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}</ul>
+      </nav>
+
+      <div>
+        <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{d.footer.company}</h2>
+        <ul class="space-y-2">{company.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}</ul>
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{d.footer.legal}</h2>
+        <ul class="space-y-2">
+          {legal.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}
+          <li>
+            <button type="button" class={linkClass + ' underline underline-offset-4'} data-open-consent>{d.footer.manageCookies}</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-slate-900/8 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {d.brand}. {d.footer.rights}</p>
+      <p>{d.footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>
