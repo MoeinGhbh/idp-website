@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  /** Background band. */
+  tone?: 'plain' | 'sand' | 'sage' | 'dark';
+  padding?: 'normal' | 'tight';
+}
+const { id, class: className, tone = 'plain', padding = 'normal' } = Astro.props;
+const tones = {
+  plain: '',
+  sand: 'bg-sand-100/70',
+  sage: 'bg-sage-100/60',
+  dark: 'bg-slate-900 text-sand-50',
+};
+---
+
+<section id={id} class:list={[tones[tone], padding === 'tight' ? 'py-12 sm:py-16' : 'py-16 sm:py-24', className]}>
+  <div class="container-x">
+    <slot />
+  </div>
+</section>

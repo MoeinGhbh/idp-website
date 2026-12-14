@@ -1,0 +1,78 @@
+---
+import { locales, ogLocale, otherLocale, t, type Locale } from '@/i18n';
+import { serializeJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Current path, locale-prefixed, e.g. `/en/pricing/`. */
+  path: string;
+  /** Same page in the other locale. */
+  alternate: string;
+  ogType?: 'website' | 'article';
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, alternate, ogType = 'website', image = '/social.png', jsonLd, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL('https://raein.example');
+const canonical = new URL(path, site);
+const alternates: Record<Locale, URL> = {
+  [locale]: canonical,
+  [otherLocale(locale)]: new URL(alternate, site),
+} as Record<Locale, URL>;
+const xDefault = alternates.fa;
+const imageUrl = new URL(image, site);
+const dict = t(locale);
+const fontFile = locale === 'fa' ? '/fonts/Vazirmatn-Variable.woff2' : '/fonts/InterVariable.woff2';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical.href} />
+{locales.map((l) => <link rel="alternate" hreflang={l} href={alternates[l].href} />)}
+<link rel="alternate" hreflang="x-default" href={xDefault.href} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={dict.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:locale" content={ogLocale(locale)} />
+<meta property="og:locale:alternate" content={ogLocale(otherLocale(locale))} />
+<meta property="og:image" content={imageUrl.href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={dict.tagline} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl.href} />
+
+<meta name="theme-color" content="#fcfaf6" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/mark.svg" />
+<link rel="preload" href={fontFile} as="font" type="font/woff2" crossorigin />
+
+{jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
+
+{/* Must run before any tag can load: Consent Mode v2 defaults + JS feature flag for reveal animations. */}
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500,
+  });
+  document.documentElement.classList.add('js');
+</script>

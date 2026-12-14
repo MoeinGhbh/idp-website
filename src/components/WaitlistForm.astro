@@ -1,0 +1,66 @@
+---
+import { pagePath, t, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  placement?: string;
+  id?: string;
+  /** Light = on a dark/sage background. */
+  tone?: 'default' | 'light';
+}
+const { locale, placement = 'final', id = 'waitlist-form', tone = 'default' } = Astro.props;
+const d = t(locale);
+const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
+const emailId = `${id}-email`;
+const light = tone === 'light';
+---
+
+<form
+  id={id}
+  class="waitlist-form relative w-full max-w-md"
+  action={endpoint || undefined}
+  method="post"
+  novalidate
+  data-locale={locale}
+  data-placement={placement}
+  data-msg-success={d.form.success}
+  data-msg-error={d.form.error}
+  data-msg-invalid={d.form.invalid}
+  data-msg-unavailable={d.form.unavailable}
+  data-msg-submitting={d.form.submitting}
+>
+  <label for={emailId} class="sr-only">{d.form.emailLabel}</label>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <input
+      id={emailId}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      required
+      dir="ltr"
+      placeholder={d.form.emailPlaceholder}
+      class:list={[
+        'h-12 w-full rounded-full border px-5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-3 focus-visible:ring-terracotta-500/50',
+        light ? 'border-white/30 bg-white' : 'border-slate-900/15 bg-white',
+      ]}
+    />
+    <button type="submit" class="btn-primary shrink-0" data-cta={placement}>
+      <span data-label>{d.form.submit}</span>
+    </button>
+  </div>
+
+  <input type="hidden" name="locale" value={locale} />
+  {/* Honeypot: real users never see or fill this. */}
+  <div class="absolute -start-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+    <label for={`${id}-website`}>Website</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p role="status" aria-live="polite" class:list={['mt-3 min-h-5 text-sm font-medium empty:hidden', light ? 'text-white' : 'text-slate-900']} data-status></p>
+
+  <p class:list={['mt-3 text-xs', light ? 'text-white/85' : 'text-slate-500']}>
+    {d.form.legalPrefix}{' '}
+    <a href={pagePath(locale, 'privacy')} class="underline underline-offset-4" data-no-utm>{d.form.legalLink}</a>{locale === 'fa' ? ' موافقی.' : '.'}
+  </p>
+</form>

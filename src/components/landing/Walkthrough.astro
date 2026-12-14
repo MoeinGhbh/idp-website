@@ -1,0 +1,31 @@
+---
+import { t, type Locale } from '@/i18n';
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import PhoneMockup from '@/components/PhoneMockup.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const screens = ['assessment', 'goal', 'mentor', 'review'] as const;
+---
+
+<Section tone="sage" class="overflow-hidden">
+  <SectionHeading eyebrow={d.walkthrough.eyebrow} title={d.walkthrough.h2} body={d.walkthrough.body} align="center" />
+
+  <div class="-mx-5 mt-12 sm:mx-0">
+    <ul class="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
+      {screens.map((screen, i) => (
+        <li class="reveal flex w-[240px] shrink-0 snap-center flex-col items-center lg:w-auto" data-delay={String(i)}>
+          <PhoneMockup locale={locale} screen={screen} />
+          <h3 class="mt-5 font-bold text-slate-900">{d.walkthrough.screens[i]!.title}</h3>
+          <p class="mt-1 max-w-[240px] text-center text-sm text-slate-700">{d.walkthrough.screens[i]!.caption}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="mt-6 text-center text-sm text-slate-700">{d.walkthrough.note}</p>
+</Section>

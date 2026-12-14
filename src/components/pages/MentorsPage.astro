@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagePath, t, type Locale } from '@/i18n';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import FinalCta from '@/components/landing/FinalCta.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.pages.mentors;
+---
+
+<BaseLayout locale={locale} title={d.meta.mentors.title} description={d.meta.mentors.description}>
+  <PageHero eyebrow={d.nav.mentors} title={p.h1} intro={p.intro} />
+
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="reveal">
+        <h2 class="text-3xl font-bold tracking-tight">{p.role.h2}</h2>
+        <p class="mt-4 text-lg text-slate-700">{p.role.body}</p>
+        <ol class="mt-6 space-y-4">
+          {p.role.points.map((point, i) => (
+            <li class="card flex gap-4 p-5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-100 font-bold text-sage-700">{i + 1}</span>
+              <span class="text-slate-700">{point}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="reveal" data-delay="1">
+        <h2 class="text-3xl font-bold tracking-tight">{p.matching.h2}</h2>
+        <p class="mt-4 text-lg leading-relaxed text-slate-700">{p.matching.body}</p>
+        <h2 class="mt-10 text-3xl font-bold tracking-tight">{p.standards.h2}</h2>
+        <ul class="mt-4 space-y-3">
+          {p.standards.items.map((item) => (
+            <li class="flex items-start gap-3 text-slate-700">
+              <svg class="mt-1 h-5 w-5 shrink-0 text-sage-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4"></path></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand">
+    <h2 class="reveal text-3xl font-bold tracking-tight">{p.cardsTitle}</h2>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <li class="reveal card p-6" data-delay={String(i)}>
+          <span class="block h-20 w-20 rounded-3xl bg-sage-100" aria-hidden="true"></span>
+          <p class="mt-5 font-bold text-slate-900"><Placeholder label={p.cardName} /></p>
+          <p class="mt-2 text-sm text-slate-700"><Placeholder label={p.cardCredential} /></p>
+          <p class="mt-2 text-sm text-slate-500"><Placeholder label={p.cardFocus} /></p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section padding="tight">
+    <div class="reveal card flex flex-col items-start gap-5 p-8 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold">{p.apply.h2}</h2>
+        <p class="mt-2 max-w-xl text-slate-700">{p.apply.body}</p>
+      </div>
+      <a href={pagePath(locale, 'contact')} class="btn-secondary shrink-0">{p.apply.cta}</a>
+    </div>
+  </Section>
+
+  <FinalCta locale={locale} placement="mentors" />
+</BaseLayout>

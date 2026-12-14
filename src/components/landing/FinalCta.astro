@@ -1,0 +1,30 @@
+---
+import { t, type Locale } from '@/i18n';
+import WaitlistForm from '@/components/WaitlistForm.astro';
+import StoreBadges from '@/components/StoreBadges.astro';
+
+interface Props {
+  locale: Locale;
+  id?: string;
+  placement?: string;
+}
+const { locale, id = 'waitlist', placement = 'final' } = Astro.props;
+const d = t(locale);
+---
+
+<section id={id} class="scroll-mt-20 py-16 sm:py-24">
+  <div class="container-x">
+    <div class="reveal relative rounded-[2rem] bg-slate-900 px-6 py-12 text-sand-50 sm:px-12 sm:py-16">
+      <div class="relative grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{d.final.h2}</h2>
+          <p class="mt-4 text-lg text-sand-50/80">{d.final.sub}</p>
+          <StoreBadges locale={locale} tone="light" class="mt-6" />
+        </div>
+        <div class="lg:justify-self-end">
+          <WaitlistForm locale={locale} placement={placement} id={`${id}-form`} tone="light" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

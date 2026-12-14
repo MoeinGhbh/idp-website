@@ -1,0 +1,31 @@
+---
+import { t, type Locale } from '@/i18n';
+import Section from '@/components/Section.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const icons = [
+  'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1',
+  'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-9 10a5 5 0 0 1 10 0M20 8v6m3-3h-6',
+  'M4 17c3-1 4-6 8-6s5 5 8 4M4 7h4m8 0h4',
+];
+---
+
+<Section>
+  <SectionHeading eyebrow={d.benefits.eyebrow} title={d.benefits.h2} align="center" />
+  <ul class="mt-12 grid gap-5 md:grid-cols-3">
+    {d.benefits.items.map((item, i) => (
+      <li class="reveal rounded-2xl border border-slate-900/8 bg-sand-100/60 p-6 sm:p-7" data-delay={String(i)}>
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-terracotta-600 shadow-card">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}></path></svg>
+        </span>
+        <h3 class="mt-5 text-xl font-bold text-slate-900">{item.title}</h3>
+        <p class="mt-2 leading-relaxed text-slate-700">{item.body}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
