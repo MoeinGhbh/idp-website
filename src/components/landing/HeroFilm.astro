@@ -1,0 +1,227 @@
+---
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const labels = locale === 'fa'
+  ? { play: 'پخش ویدیوی پس‌زمینه', pause: 'توقف ویدیوی پس‌زمینه' }
+  : { play: 'Play background video', pause: 'Pause background video' };
+---
+
+<div class="hero-film" data-hero-film>
+  <img
+    class="film-poster"
+    src="/media/raein-journey.webp"
+    alt=""
+    fetchpriority="high"
+  />
+  <video
+    class="film-video"
+    data-src="/media/raein-journey.mp4"
+    data-mobile-src="/media/raein-journey-mobile.mp4"
+    aria-hidden="true"
+    preload="none"
+    muted
+    playsinline
+    loop
+  ></video>
+  <button
+    type="button"
+    class="film-control"
+    data-film-control
+    data-play-label={labels.play}
+    data-pause-label={labels.pause}
+    aria-label={labels.play}
+    title={labels.play}
+    hidden
+  ></button>
+</div>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrowViewport = window.matchMedia('(max-width: 700px)');
+  const connection = (navigator as Navigator & {
+    connection?: EventTarget & { readonly saveData?: boolean };
+  }).connection;
+
+  for (const film of document.querySelectorAll<HTMLElement>('[data-hero-film]')) {
+    const video = film.querySelector('video');
+    const control = film.querySelector<HTMLButtonElement>('[data-film-control]');
+    const source = video?.dataset.src;
+    const mobileSource = video?.dataset.mobileSrc;
+    const playLabel = control?.dataset.playLabel;
+    const pauseLabel = control?.dataset.pauseLabel;
+    if (!video || !control || !source || !playLabel || !pauseLabel) continue;
+
+    const canObserve = typeof IntersectionObserver !== 'undefined';
+    let inView = !canObserve;
+    let userWantsPlayback: boolean | undefined;
+    let autoplayBlocked = false;
+    let playAttempt = 0;
+
+    video.muted = true;
+
+    const updateControl = () => {
+      const playing = !video.paused;
+      const label = playing ? pauseLabel : playLabel;
+      control.dataset.playing = String(playing);
+      control.setAttribute('aria-label', label);
+      control.title = label;
+    };
+
+    const restorePoster = () => {
+      autoplayBlocked = true;
+      if (userWantsPlayback) userWantsPlayback = undefined;
+      video.pause();
+      delete film.dataset.hasFrame;
+      updateControl();
+    };
+
+    const syncPlayback = () => {
+      const canAutoplay = !autoplayBlocked && !reducedMotion.matches && !connection?.saveData;
+      if (!(userWantsPlayback ?? canAutoplay) || !inView || document.hidden) {
+        playAttempt += 1;
+        if (!video.paused) video.pause();
+        updateControl();
+        return;
+      }
+
+      if (!video.paused) return;
+      // Assign the source only when playback is allowed so poster mode does not fetch the film.
+      if (!video.hasAttribute('src') || video.error) {
+        video.src = narrowViewport.matches && mobileSource ? mobileSource : source;
+      }
+
+      const attempt = ++playAttempt;
+      void video.play().catch((error: unknown) => {
+        // A queued rejection can arrive after a pause or a newer play request.
+        if (attempt !== playAttempt) return;
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        restorePoster();
+      });
+      updateControl();
+    };
+
+    const onPreferenceChange = () => {
+      if (userWantsPlayback) userWantsPlayback = undefined;
+      if (reducedMotion.matches || connection?.saveData) delete film.dataset.hasFrame;
+      syncPlayback();
+    };
+
+    video.addEventListener('playing', () => {
+      if (video.paused) return;
+      film.dataset.hasFrame = '';
+      updateControl();
+    });
+    video.addEventListener('pause', updateControl);
+    video.addEventListener('error', restorePoster);
+    control.addEventListener('click', () => {
+      userWantsPlayback = video.paused;
+      syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', onPreferenceChange);
+    connection?.addEventListener?.('change', onPreferenceChange);
+
+    if (canObserve) {
+      const observer = new IntersectionObserver(([entry]) => {
+        inView = Boolean(entry?.isIntersecting);
+        syncPlayback();
+      });
+      observer.observe(film);
+    }
+
+    control.hidden = false;
+    syncPlayback();
+  }
+</script>
+
+<style>
+  .hero-film {
+    position: absolute;
+    inset: 0;
+    background: #193d35;
+    pointer-events: none;
+  }
+
+  .film-poster,
+  .film-video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--hero-film-position, center);
+  }
+
+  .film-video {
+    opacity: 0;
+  }
+
+  .hero-film[data-has-frame] .film-video {
+    opacity: 1;
+  }
+
+  .film-control:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  .film-control {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: var(--hero-control-top, 1.15rem);
+    inset-inline-end: clamp(1.25rem, 5vw, 3.75rem);
+    inline-size: 3rem;
+    block-size: 2.75rem;
+    border: 1px solid #6c7d70;
+    border-radius: 999px;
+    background: #fff8e9;
+    color: #193d35;
+    box-shadow: 0 0.125rem 0.5rem rgb(20 40 33 / 0.15);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .film-control:hover {
+    background: #f0dfc0;
+  }
+
+  .film-control:focus-visible {
+    border-radius: 999px;
+    outline: 2px solid #fff8e9;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #193d35;
+  }
+
+  .film-control::before {
+    content: '';
+    inline-size: 0;
+    block-size: 0;
+    margin-left: 2px;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid currentColor;
+  }
+
+  .film-control[data-playing='true']::before {
+    inline-size: 11px;
+    block-size: 12px;
+    margin-left: 0;
+    border: 0;
+    border-inline: 3px solid currentColor;
+  }
+
+  @media (forced-colors: active) {
+    .film-control::before {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+    .film-control:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+</style>

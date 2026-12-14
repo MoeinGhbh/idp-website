@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
+import GrowthInvitation from '@/components/GrowthInvitation.astro';
+import RelationshipDiscovery from '@/components/RelationshipDiscovery.astro';
+import WaitlistForm from '@/components/WaitlistForm.astro';
+import { pagePath, t, type Locale } from '@/i18n';
+import { partners, researchUrls, type PartnerPath } from '@/i18n/partners';
+
+interface Props { locale: Locale; path: PartnerPath }
+const { locale, path } = Astro.props;
+const d = t(locale);
+const fa = locale === 'fa';
+const romantic = path === 'relationships';
+const otherPath = romantic ? 'growth-partner' : 'relationships';
+const copy = partners[locale][path];
+const partnerEndpoint = import.meta.env.PUBLIC_PARTNER_WAITLIST_ENDPOINT?.trim();
+const notify = fa ? 'خبرم کن' : 'Notify me';
+---
+<BaseLayout {locale} title={d.meta[path].title} description={d.meta[path].description}>
+  <PageHero variant={romantic ? 'mentors' : 'journey'} title={copy.title} intro={copy.intro}
+    eyebrow={d.nav[path] + (fa ? ' · پیش‌نمایش' : ' · Preview')}>
+    <a class="try-link" href="#try-it">{copy.tryLabel}<RaeinSymbol name="down" size={18} /></a>
+  </PageHero>
+
+  {romantic ? <div id="try-it"><RelationshipDiscovery {locale} /></div> : <GrowthInvitation {locale} />}
+
+  <section class="process container-x">
+    <h2>{copy.processTitle}</h2>
+    <ol>
+      {copy.steps.map((step, i) => <li>
+        <span class="step-index" aria-hidden="true">{(i + 1).toLocaleString(fa ? 'fa-IR' : 'en-GB', { minimumIntegerDigits: 2 })}</span>
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </li>)}
+    </ol>
+    <aside class="evidence">
+      <h2>{copy.evidenceTitle}</h2>
+      <div>
+        <p>{copy.evidence}</p>
+        <a href={researchUrls[path]} rel="noreferrer">{copy.source}</a>
+        {romantic && <>
+          <p>{fa
+            ? 'یک پیشنهاد برای ادامهٔ گفت‌وگو این است که دربارهٔ همان چیزی که شنیدی بیشتر بپرسی. در پژوهشی دربارهٔ آشنایی اولیه، افرادی که بیشتر پرسش‌های پیگیرانه می‌پرسیدند معمولاً برای طرف مقابل دوست‌داشتنی‌تر بودند.'
+            : 'Try a follow-up about a detail the other person just shared. In studies of people getting acquainted, those who asked more follow-up questions tended to be better liked by their conversation partners.'}</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/28447835/" rel="noreferrer">{fa ? 'پژوهش هوانگ و همکاران، ۲۰۱۷' : 'Read Huang and colleagues’ study (2017)'}</a>
+        </>}
+      </div>
+    </aside>
+  </section>
+
+  <section id="waitlist" class="updates" aria-labelledby="updates-title">
+    <div class="container-x updates-inner">
+      <div>
+        <h2 id="updates-title">{copy.updates}</h2>
+        <p>{partnerEndpoint
+          ? (fa ? 'اگر مایلی برای شروع همین مسیر به تو ایمیل بزنیم، نشانی ایمیلت را وارد کن.' : 'Leave your email if you’d like to hear when introductions open for this path.')
+          : (fa ? 'این مسیر در حال طراحی است. وقتی ثبت‌نام برای آشنایی باز شود، می‌توانی از همین صفحه اقدام کنی.' : 'This path is in development. When registration for introductions opens, you’ll be able to sign up here.')}</p>
+      </div>
+      {partnerEndpoint && <WaitlistForm {locale} placement="waitlist" tone="light" endpoint={partnerEndpoint} interest={path} submitLabel={notify} />}
+    </div>
+  </section>
+  <div class="other-path container-x">
+    <a href={pagePath(locale, otherPath)}>{fa ? 'مشاهدهٔ مسیر دیگر' : 'Explore the other path'} · {d.nav[otherPath]} <RaeinSymbol name="forward" size={18} /></a>
+  </div>
+</BaseLayout>
+
+<style>
+  #try-it, #waitlist { scroll-margin-block-start: 4rem; }
+  .try-link { display: inline-flex; align-items: center; gap: 1.1rem; margin-block-start: 1.5rem; border-radius: 2rem; background: #f2ce9b; color: #24281d; padding: .8rem 1.35rem; font-weight: 500; }
+  .try-link:hover { background: #ffe4b9; }
+  .process { padding-block: clamp(3rem, 7vw, 6.5rem); color: #203b30; }
+  h2 { font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.25; text-wrap: balance; font-weight: 500; }
+  h2:lang(fa) { line-height: 1.5; }
+  ol { display: grid; margin-block: 2.4rem clamp(3rem, 6vw, 5rem); gap: clamp(1.5rem, 4vw, 4rem); list-style: none; }
+  li { border-block-start: 1px solid #acb6a4; padding-block-start: 1rem; }
+  .step-index { color: #795b37; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  h3 { margin-block: .6rem; font-size: 1.22rem; font-weight: 500; }
+  .process p, .updates p { line-height: 1.85; }
+  .evidence { border-block-start: 1px solid #ccd1c3; padding-block-start: clamp(2rem, 4vw, 3.25rem); display: grid; gap: 1rem; }
+  .evidence h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+  .evidence p { max-inline-size: 68ch; }
+  .evidence a { display: inline-block; font-size: .92rem; color: #72542d; margin-block: .5rem 1rem; text-decoration: underline; text-underline-offset: .25em; }
+  .updates { padding-block: clamp(2.4rem, 6vw, 5rem); background: #1b342a; color: #fff3df; }
+  .updates-inner { display: grid; align-items: center; gap: 1.6rem; }
+  .updates p { max-inline-size: 55ch; margin-block-start: .7rem; color: #e0e0cb; }
+  .other-path { padding-block: 2rem; }
+  .other-path a { color: #285643; text-decoration: underline; text-underline-offset: .25rem; }
+  @media (min-width: 760px) {
+    ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .evidence { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4rem; }
+    .updates-inner:has(form) { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+</style>

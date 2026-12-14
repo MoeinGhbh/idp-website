@@ -74,6 +74,7 @@ export function getUtm(): UtmParams {
 
 /** Fills hidden inputs named after each UTM key inside the given form. */
 export function hydrateForm(form: HTMLFormElement, params: UtmParams = getUtm()): void {
+  if (form.dataset.skipAttribution === 'true') return;
   for (const key of UTM_KEYS) {
     let input = form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
     const value = params[key];

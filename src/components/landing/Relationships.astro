@@ -1,0 +1,243 @@
+---
+import { pagePath, type Locale } from '@/i18n';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    title: 'What kind of partner are you looking for?',
+    romantic: {
+      title: 'Life partner',
+      body: 'Get clear on what you want from a lasting romantic relationship and the values you hope to share with someone.',
+      link: 'Explore relationships',
+    },
+    growth: {
+      title: 'Accountability partner',
+      body: 'Explore working toward a personal goal with a peer through regular check-ins and shared progress.',
+      link: 'Explore growth partners',
+    },
+  },
+  fa: {
+    title: 'به دنبال چه نوع همراهی هستی؟',
+    romantic: {
+      title: 'شریک زندگی',
+      body: 'به نیازها و ارزش‌هایی فکر کن که در یک رابطهٔ عاطفی ماندگار برایت مهم‌اند.',
+      link: 'مسیر انتخاب شریک زندگی',
+    },
+    growth: {
+      title: 'همراه رشد و پیگیری',
+      body: 'ببین چطور می‌توانی با یک هم‌مسیر، گام‌هایت را پیگیری کنی و به یک هدف شخصی پایبند بمانی.',
+      link: 'مسیر پیدا کردن همراه رشد',
+    },
+  },
+}[locale];
+const paths = [
+  { route: 'relationships', symbol: 'relationship', ...copy.romantic },
+  { route: 'growth-partner', symbol: 'growth', ...copy.growth },
+] as const;
+---
+
+<section id="partners" class="relationship-feature" aria-labelledby="relationship-feature-title">
+  <div class="container-x">
+    <div class="relationship-panel">
+      <div class="relationship-copy">
+        <h2 id="relationship-feature-title">{copy.title}</h2>
+        <ul class="relationship-paths">
+          {paths.map(({ route, symbol, title, body, link }) => (
+            <li>
+              <h3>
+                <RaeinSymbol name={symbol} size={26} class="shrink-0 text-[#edbd82]" />
+                <span>{title}</span>
+              </h3>
+              <p>{body}</p>
+              <a href={pagePath(locale, route)} class="relationship-link">
+                {link}
+                <span class="relationship-arrow"><RaeinSymbol name="forward" size={16} class="shrink-0" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relationship-visual" aria-hidden="true">
+        <img src="/images/editorial/dialogue.webp" alt="" width="724" height="724" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .relationship-feature {
+    background: #f9f4e9;
+    padding-block: clamp(2.5rem, 6vw, 5.5rem);
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .relationship-panel {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid #6a4b35;
+    background: radial-gradient(ellipse at 70% 98%, #65432d, transparent 70%), #38291f;
+    color: #fff3df;
+  }
+
+  .relationship-copy {
+    align-self: center;
+    padding: clamp(1.55rem, 4.5vw, 3.75rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  h2:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(1.95rem, 3.75vw, 3.65rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.35;
+  }
+
+  .relationship-paths {
+    display: grid;
+    margin-block-start: 1.45rem;
+    border-block-start: 1px solid #e0b98866;
+  }
+
+  .relationship-paths li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 1.15rem 0.25rem;
+  }
+
+  .relationship-paths li + li {
+    margin-block-start: 1rem;
+    border-block-start: 1px solid #e0b98866;
+  }
+
+  h3 {
+    --symbol-accent: #ffe0ad;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(1.5rem, 2.45vw, 2.05rem);
+    font-weight: 400;
+    line-height: 1.16;
+  }
+
+  h3:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(1.22rem, 2vw, 1.52rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .relationship-paths p {
+    max-inline-size: 40ch;
+    margin-block: 0.45rem 0.95rem;
+    color: #f2dfca;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .relationship-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    margin-block-start: auto;
+    border-radius: 2rem;
+    background: #f9e3be;
+    padding: 0.62rem 1rem;
+    color: #362419;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .relationship-link:hover {
+    background: #fff1d7;
+  }
+
+  .relationship-arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .relationship-visual {
+    position: relative;
+    overflow: hidden;
+    background: #ad7d51;
+  }
+
+  .relationship-visual img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1.55;
+    object-fit: cover;
+  }
+
+  @media (min-width: 760px) {
+    .relationship-panel {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    }
+
+    .relationship-visual {
+      min-block-size: 22rem;
+      border-inline-start: 1px solid #e0b98880;
+    }
+
+    .relationship-visual img {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .relationship-paths {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .relationship-paths li:first-child {
+      padding-inline-end: 1rem;
+    }
+
+    .relationship-paths li + li {
+      margin-block-start: 0;
+      border-block-start: 0;
+      border-inline-start: 1px solid #e0b98866;
+      padding-inline-start: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .relationship-link {
+      transition: background-color 180ms ease-out;
+    }
+
+    .relationship-arrow {
+      transition: translate 180ms ease-out;
+    }
+
+    .relationship-link:hover .relationship-arrow {
+      translate: 0.18rem;
+    }
+
+    .relationship-link:hover .relationship-arrow:dir(rtl) {
+      translate: -0.18rem;
+    }
+  }
+</style>

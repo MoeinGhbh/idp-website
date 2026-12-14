@@ -10,6 +10,9 @@ export const en = {
     home: 'Home',
     howItWorks: 'How it works',
     mentors: 'Mentors',
+    partners: 'Find a partner',
+    relationships: 'Romantic partner',
+    'growth-partner': 'Growth partner',
     pricing: 'Pricing',
     blog: 'Blog',
     faq: 'FAQ',
@@ -37,10 +40,18 @@ export const en = {
   },
 
   meta: {
+    relationships: {
+      title: 'Finding a partner for a lasting relationship | Raein',
+      description: 'Explore Raein’s approach to meeting someone for a serious relationship. Try conversation prompts about values, everyday life and what matters to you.',
+    },
+    'growth-partner': {
+      title: 'Find a growth and accountability partner | Raein',
+      description: 'Explore peer accountability with Raein. Choose a weekly check-in and try an invitation you can share with someone working towards a goal of their own.',
+    },
     home: {
       title: 'Raein — Your growth, on your own path',
       description:
-        'Raein helps you understand yourself, choose one clear goal, and move forward step by step with a mentor. Join the waitlist.',
+        'Build a personal growth path with a mentor, explore meeting someone for a serious relationship, or try a weekly check-in with a growth partner.',
     },
     howItWorks: {
       title: 'How Raein works — Self-discovery, one goal, a mentor',
@@ -82,16 +93,15 @@ export const en = {
   },
 
   hero: {
-    eyebrow: 'Personal growth with a mentor by your side',
-    h1a: 'Your growth,',
-    h1b: 'on your own path.',
-    sub: 'Raein helps you understand yourself, choose one clear goal, and move forward step by step with a mentor, because the way to the same milestone is different for every person.',
-    bullets: ['A short self-discovery assessment', 'One goal that fits this season of your life', '1-on-1 guidance that adapts as you go'],
+    eyebrow: 'Personal growth with a mentor',
+    h1a: 'One goal.',
+    h1b: 'Two paths.',
+    sub: 'Get to know yourself, choose a goal that matters to you, and work with a Raein mentor to find your next step.',
   },
 
   problem: {
     eyebrow: 'The problem with generic plans',
-    h2: 'One destination, many different paths.',
+    h2: 'Where are you starting from?',
     body: 'Most self-improvement plans are written for “everyone.” But you start from a point that is only yours: your history, your time, your constraints. When the map doesn’t match your starting point, even the right goal feels out of reach.',
     chips: [
       { from: 'The same recipe for all', to: 'Your starting point' },
@@ -121,16 +131,27 @@ export const en = {
   },
 
   walkthrough: {
-    eyebrow: 'Inside the app',
-    h2: 'Calm screens for a clear next step.',
-    body: 'No streaks to protect, no noisy dashboards. Just where you are, where you’re heading, and who is with you.',
-    screens: [
-      { title: 'Self-discovery', caption: 'A gentle assessment that maps your starting point.' },
-      { title: 'Your goal', caption: 'Pick one milestone and see the path that fits you.' },
-      { title: 'Mentor chat', caption: 'Ask, reflect, and plan with a real person.' },
-      { title: 'Weekly review', caption: 'See what moved, then set the next small step.' },
-    ],
-    note: 'Illustrative interface. Replace with approved app screenshots before launch.',
+    eyebrow: 'Try a sample journey',
+    title: 'One goal, two ways to start',
+    intro: 'Choose a starting point to see what you could try this week and what your mentor might ask afterward.',
+    preview: 'Raein concept preview',
+    goalLabel: 'Sample goal',
+    goal: 'Speak in front of others with more confidence',
+    choiceLabel: 'How would you like to start?',
+    firstStep: 'First step',
+    mentorQuestion: 'Mentor question',
+    paths: {
+      solo: {
+        label: 'Practice on my own',
+        step: 'Record a one-minute introduction and listen back once.',
+        question: 'Which part felt easier after you said it out loud?',
+      },
+      friend: {
+        label: 'Start with a friend',
+        step: 'Give a one-minute introduction to a friend and ask what came across clearly.',
+        question: 'What did your friend notice that surprised you?',
+      },
+    },
   },
 
   benefits: {
@@ -377,6 +398,13 @@ export const en = {
       intro: 'If your question isn’t here, write to us. We read everything.',
       groups: [
         {
+          title: 'Finding a partner',
+          items: [{
+            q: 'How do the two partner paths differ?',
+            a: 'The romantic path is for people seeking a serious relationship. A growth partner is a peer you check in with as you each work on a personal goal. You can try both exercises on the site now. Introductions are in development.',
+          }],
+        },
+        {
           title: 'About Raein',
           items: [
             {
@@ -496,6 +524,7 @@ export const en = {
             'Server logs (IP address, user agent, timestamp, requested URL) — to deliver the site securely. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
             'Waitlist data (email address, chosen language, and — if present in the URL you arrived from — campaign parameters such as utm_source, utm_campaign, gclid, fbclid) — to notify you about launch and understand which campaigns bring members. Legal basis: consent (Art. 6(1)(a)) for the notification; legitimate interest (Art. 6(1)(f)) for campaign attribution.',
             'Contact messages (email address and the content of your message) — to answer you. Legal basis: legitimate interest or pre-contractual steps (Art. 6(1)(b)/(f)).',
+            'If you ask for an email when romantic or growth partner introductions open, the signup form sends your email address, language and chosen path for that notification. The exercises on those pages do not collect your answers.',
             'Analytics and advertising data (see section 4) — only with your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).',
           ],
         },

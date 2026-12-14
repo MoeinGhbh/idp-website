@@ -1,44 +1,297 @@
 ---
-import { formatNumber, pagePath, t, type Locale } from '@/i18n';
+import { pagePath, t, type Locale } from '@/i18n';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
 import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 
 interface Props {
   locale: Locale;
-  /** Hide the "learn more" link when rendered on the How It Works page itself. */
   showLink?: boolean;
 }
+
 const { locale, showLink = true } = Astro.props;
-const d = t(locale);
-const icons = [
-  'M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-7 18a7 7 0 0 1 14 0',
-  'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-3a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
-  'M16 11a4 4 0 1 0-8 0m-3 9a7 7 0 0 1 14 0M4 4l2 2m12-2-2 2',
-];
+const { how } = t(locale);
+const illustrations = [
+  { artwork: 'reflection', symbol: 'reflection' },
+  { artwork: 'direction', symbol: 'milestone' },
+  { artwork: 'dialogue', symbol: 'mentorship' },
+] as const;
 ---
 
-<Section id="how-it-works">
-  <SectionHeading eyebrow={d.how.eyebrow} title={d.how.h2} align="center" />
-  <ol class="mt-12 grid gap-5 md:grid-cols-3">
-    {d.how.steps.map((step, i) => (
-      <li class="reveal card relative p-6 sm:p-7" data-delay={String(i)}>
-        <div class="flex items-center justify-between">
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}></path></svg>
-          </span>
-          <span class="text-4xl font-bold text-sand-300" aria-hidden="true">{formatNumber(locale, i + 1)}</span>
-        </div>
-        <h3 class="mt-5 text-xl font-bold text-slate-900">{step.title}</h3>
-        <p class="mt-2 leading-relaxed text-slate-700">{step.body}</p>
-      </li>
-    ))}
+<Section id="how-it-works" class="process-section">
+  <header class="process-heading">
+    <p>{how.eyebrow}</p>
+    <h2>{how.h2}</h2>
+  </header>
+
+  <ol class="process-stack" role="list" data-step-stack>
+    {how.steps.map((step, index) => {
+      const { artwork, symbol } = illustrations[index]!;
+      return (
+        <li class="process-slot" data-step-slot>
+          <article class="process-card" data-step-card>
+            <div class="process-copy">
+              <h3>
+                <RaeinSymbol name={symbol} size={32} class="shrink-0 text-[var(--step-accent)]" />
+                <span>{step.title}</span>
+              </h3>
+              <p>{step.body}</p>
+            </div>
+            <div class="process-art" aria-hidden="true">
+              <img src={`/images/editorial/${artwork}.webp`} alt="" loading="lazy" decoding="async" />
+            </div>
+          </article>
+        </li>
+      );
+    })}
   </ol>
+
   {showLink && (
-    <p class="reveal mt-8 text-center">
-      <a href={pagePath(locale, 'howItWorks')} class="inline-flex items-center gap-1.5 font-medium text-sage-700 underline-offset-4 hover:underline">
-        {d.how.link}
-        <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+    <p class="process-more">
+      <a href={pagePath(locale, 'howItWorks')}>
+        {how.link}
+        <RaeinSymbol name="forward" size={18} class="shrink-0" />
       </a>
     </p>
   )}
 </Section>
+
+<script>
+  const stacks = [...document.querySelectorAll<HTMLElement>('[data-step-stack]')];
+  const motionQuery = '(prefers-reduced-motion: no-preference) and (min-height: 34rem)';
+  const motionAllowed = window.matchMedia(motionQuery);
+  let loading = false;
+
+  async function enableMotion() {
+    if (loading || !motionAllowed.matches || !stacks.length) return;
+    loading = true;
+
+    try {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      gsap.registerPlugin(ScrollTrigger);
+
+      const media = gsap.matchMedia();
+      media.add(motionQuery, () => {
+        for (const stack of stacks) {
+          const slots = [...stack.querySelectorAll<HTMLElement>('[data-step-slot]')];
+          const cards = [...stack.querySelectorAll<HTMLElement>('[data-step-card]')];
+          const first = slots[0];
+          const last = slots.at(-1);
+          if (!first || !last || cards.length < 2) continue;
+
+          stack.dataset.stackMotion = '';
+          const direction = getComputedStyle(stack).direction === 'rtl' ? -1 : 1;
+
+          // The cards use native sticky positioning. The timeline only tilts their faces.
+          const sequence = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: stack,
+              start: () => `top ${getComputedStyle(first).insetBlockStart}`,
+              end: () => `+=${stack.offsetHeight - last.offsetHeight}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          cards.slice(0, -1).forEach((card, index) => {
+            const tilt = index % 2 === 0 ? direction : -direction;
+            sequence.to(card, {
+              rotationX: 10,
+              rotationY: tilt * 4,
+              x: tilt * 9,
+              y: -7,
+              z: -64,
+              scale: 0.965,
+              duration: 0.64,
+            }, index + 0.36);
+          });
+        }
+
+        return () => {
+          for (const stack of stacks) delete stack.dataset.stackMotion;
+        };
+      });
+
+      motionAllowed.removeEventListener('change', enableMotion);
+      void document.fonts.ready.then(() => ScrollTrigger.refresh());
+    } catch {
+      loading = false;
+      for (const stack of stacks) delete stack.dataset.stackMotion;
+    }
+  }
+
+  motionAllowed.addEventListener('change', enableMotion);
+  void enableMotion();
+</script>
+
+<style>
+  :global(.process-section) {
+    color: #fbf3e3;
+    background: radial-gradient(ellipse at 75% 9%, #294738 0%, transparent 58%), #142e27;
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .process-heading {
+    max-inline-size: 41rem;
+    margin-block-end: clamp(1.7rem, 4vw, 3.25rem);
+  }
+
+  .process-heading p {
+    margin-block-end: 0.75rem;
+    color: #ebbc78;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .process-heading h2 {
+    font-size: clamp(2.15rem, 5.2vw, 4.65rem);
+    font-weight: 700;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  .process-heading:dir(ltr) h2,
+  .process-copy:dir(ltr) h3 {
+    font-family: Georgia, ui-serif, serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+
+  .process-stack {
+    --sticky-top: clamp(4.65rem, 12svh, 6.5rem);
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .process-slot {
+    --stack-offset: 0px;
+    --card-bg: #f3ead7;
+    --card-ink: #203d32;
+    --card-copy: #3a5046;
+    --step-accent: #844a24;
+    --symbol-accent: #a06939;
+    --card-border: #b6a784;
+    min-inline-size: 0;
+  }
+
+  .process-slot:nth-child(2) {
+    --stack-offset: 10px;
+    --card-bg: #f1d9a8;
+    --card-ink: #352b1b;
+    --card-copy: #4a3a29;
+    --step-accent: #774425;
+    --symbol-accent: #935724;
+    --card-border: #c39051;
+  }
+
+  .process-slot:nth-child(3) {
+    --stack-offset: 20px;
+    --card-bg: #263d32;
+    --card-ink: #fbf0d9;
+    --card-copy: #e7e5d6;
+    --step-accent: #efbf7b;
+    --symbol-accent: #ffe3b2;
+    --card-border: #778575;
+  }
+
+  .process-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: clamp(0.9rem, 2vw, 1.35rem);
+    background: var(--card-bg);
+    color: var(--card-ink);
+    box-shadow: 0 0.8rem 2rem rgb(11 22 17 / 0.24);
+    transform-origin: center top;
+  }
+
+  .process-copy {
+    align-self: center;
+    padding: clamp(1.15rem, 4.8vw, 3.8rem);
+  }
+
+  .process-copy h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: clamp(1.7rem, 3.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .process-copy:dir(rtl) h3 {
+    line-height: 1.35;
+  }
+
+  .process-copy p {
+    max-inline-size: 38ch;
+    margin-block-start: 0.85rem;
+    color: var(--card-copy);
+    font-size: clamp(0.92rem, 1.55vw, 1.1rem);
+    line-height: 1.7;
+  }
+
+  .process-art {
+    position: relative;
+    min-inline-size: 0;
+    aspect-ratio: 1.75;
+    background: #19382d radial-gradient(ellipse, #74552c 0%, transparent 66%);
+  }
+
+  .process-art img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .process-more {
+    margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .process-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    color: #f7d29d;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.29em;
+  }
+
+  .process-more a:hover {
+    color: #fff3da;
+  }
+
+  @media (min-width: 46rem) {
+    .process-card {
+      grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+    }
+
+    .process-art {
+      min-block-size: clamp(18rem, 34vw, 23rem);
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    .process-stack[data-stack-motion] .process-slot {
+      position: sticky;
+      inset-block-start: calc(var(--sticky-top) + var(--stack-offset));
+      perspective: 950px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-card {
+      transform: none !important;
+    }
+  }
+</style>

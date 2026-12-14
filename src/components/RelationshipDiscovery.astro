@@ -1,0 +1,368 @@
+---
+import type { Locale } from '@/i18n';
+import Section from '@/components/Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    eyebrow: 'Conversation starters',
+    title: 'What would you talk about first?',
+    intro: 'Choose a question to start a conversation with someone you’re getting to know. Take turns sharing what feels comfortable and what your answer means to you.',
+    choose: 'Choose a relationship priority',
+    question: 'A first question',
+    reflection: 'Listen for',
+    topics: {
+      time: {
+        label: 'Time together',
+        question: 'When life gets busy, what would make time together feel meaningful to you?',
+        reflection: 'The kind of time each of you values. A walk, a meal without phones, or a few quiet minutes together can all feel different.',
+      },
+      disagreements: {
+        label: 'Working through disagreements',
+        question: 'If a conversation gets tense, how would you like us to pause and come back to it?',
+        reflection: 'How each of you might ask for a break and what would make it easier to pick the conversation back up.',
+      },
+      future: {
+        label: 'Making plans for the future',
+        question: 'What’s one important part of your life you’d want a relationship to make room for in the year ahead?',
+        reflection: 'What each of you wants to protect time for, and where you’d both feel comfortable staying flexible.',
+      },
+    },
+  },
+  fa: {
+    eyebrow: 'برای شروع گفت‌وگو',
+    title: 'اول درباره چه چیزی حرف بزنیم؟',
+    intro: 'یکی از این سؤال‌ها را برای شروع گفت‌وگو با کسی که تازه با او آشنا شده‌ای انتخاب کن. نوبتی و تا جایی که راحتید جواب بدهید و بگویید هر پاسخ برای خودتان چه معنایی دارد.',
+    choose: 'یک موضوع مهم در رابطه را انتخاب کن',
+    question: 'سؤال اول',
+    reflection: 'در گفت‌وگو به این توجه کنید',
+    topics: {
+      time: {
+        label: 'وقت گذراندن با هم',
+        question: 'وقتی مشغله‌ها زیاد می‌شوند، چه جور وقت گذراندنی کنار هم برایت معنادار است؟',
+        reflection: 'ببینید هر کدام چه جور باهم‌بودنی را دوست دارید. یک پیاده‌روی کوتاه، یک وعده غذا بدون گوشی یا چند دقیقه آرامش کنار هم می‌تواند برای هر کدام حس متفاوتی داشته باشد.',
+      },
+      disagreements: {
+        label: 'کنار آمدن با اختلاف‌ها',
+        question: 'اگر گفت‌وگویمان پرتنش شد، دوست داری چطور مکث کنیم و دوباره به آن برگردیم؟',
+        reflection: 'بشنوید هر کدام چطور می‌توانید بگویید که به مکث نیاز دارید و چه چیزی ادامه گفت‌وگو را آسان‌تر می‌کند.',
+      },
+      future: {
+        label: 'برنامه‌ریزی برای آینده',
+        question: 'دوست داری یک رابطه در سال پیش رو برای کدام بخش مهم زندگی‌ات جا باز کند؟',
+        reflection: 'ببینید هر کدام می‌خواهید وقت‌تان را برای چه چیزهایی حفظ کنید و کجا هر دو با تغییر برنامه راحتید.',
+      },
+    },
+  },
+}[locale];
+
+const topics = ['time', 'disagreements', 'future'] as const;
+---
+
+<Section id="conversation-example" class="discovery-section">
+  <header class="discovery-heading">
+    <div>
+      <p class="discovery-eyebrow">{copy.eyebrow}</p>
+      <h2>{copy.title}</h2>
+    </div>
+    <p class="discovery-intro">{copy.intro}</p>
+  </header>
+
+  <div class="discovery-interactive" data-discovery>
+    <fieldset class="topic-chooser">
+      <legend>{copy.choose}</legend>
+      <div class="topic-choices">
+        {topics.map((topic) => (
+          <label class="topic-choice">
+            <input type="radio" name="relationship-priority" value={topic} checked={topic === 'time'} data-discovery-choice />
+            <span>{copy.topics[topic].label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="prompt-stage">
+      {topics.map((topic) => (
+        <div class="conversation-prompt" data-discovery-prompt={topic}>
+          <p class="prompt-label">{copy.question}</p>
+          <h3>{copy.topics[topic].question}</h3>
+          <p class="prompt-reflection" data-discovery-reflection>
+            <strong>{copy.reflection}</strong>
+            <span>{copy.topics[topic].reflection}</span>
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <p class="sr-only" role="status" aria-atomic="true" data-discovery-status></p>
+  </div>
+</Section>
+
+<script>
+  for (const discovery of document.querySelectorAll('[data-discovery]')) {
+    const status = discovery.querySelector('[data-discovery-status]');
+    if (!status) continue;
+
+    discovery.addEventListener('change', (event) => {
+      const choice = event.target;
+      if (!(choice instanceof HTMLInputElement) || !choice.matches('[data-discovery-choice]')) return;
+
+      const prompt = discovery.querySelector(`[data-discovery-prompt="${CSS.escape(choice.value)}"]`);
+      const question = prompt?.querySelector('h3')?.textContent?.trim();
+      const reflection = prompt?.querySelector('[data-discovery-reflection] span')?.textContent?.trim();
+      if (!question || !reflection) return;
+
+      status.textContent = `${question} ${reflection}`;
+    });
+  }
+</script>
+
+<style>
+  :global(.discovery-section) {
+    scroll-margin-block-start: 4.5rem;
+    background: #f7efe0;
+    color: #193d35;
+  }
+
+  .discovery-heading {
+    display: grid;
+    align-items: end;
+    gap: clamp(0.9rem, 3vw, 2rem);
+    margin-block-end: clamp(1.7rem, 4vw, 3.25rem);
+  }
+
+  .discovery-eyebrow {
+    margin-block-end: 0.75rem;
+    color: #88502d;
+    font-size: 0.87rem;
+    font-weight: 700;
+  }
+
+  .discovery-heading h2 {
+    max-inline-size: 16ch;
+    font-size: clamp(2.2rem, 5.25vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .discovery-heading:dir(ltr) h2,
+  .conversation-prompt:dir(ltr) h3 {
+    font-family: Georgia, ui-serif, serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+
+  .discovery-heading:dir(rtl) h2 {
+    max-inline-size: 12em;
+    line-height: 1.35;
+  }
+
+  .discovery-intro {
+    max-inline-size: 42ch;
+    color: #435248;
+    font-size: clamp(0.98rem, 1.55vw, 1.1rem);
+    line-height: 1.75;
+  }
+
+  .discovery-interactive {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3.4vw, 2.8rem);
+    align-items: start;
+  }
+
+  .topic-chooser {
+    min-inline-size: 0;
+  }
+
+  .topic-chooser legend {
+    margin-block-end: 0.7rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .topic-choices {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .topic-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-block-size: 3.25rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #aeb5a5;
+    border-radius: 0.7rem;
+    background: #fcf7ed;
+    color: #2d463b;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .topic-choice:hover {
+    border-color: #54705e;
+    background: #f2eee0;
+  }
+
+  .topic-choice:has(:checked) {
+    border-color: #58735f;
+    background: #e6ecdf;
+    color: #193d35;
+  }
+
+  .topic-choice:has(:focus-visible) {
+    outline: 2px solid #193d35;
+    outline-offset: 3px;
+  }
+
+  .topic-choice input {
+    display: grid;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    place-content: center;
+    appearance: none;
+    border: 1px solid #54705e;
+    border-radius: 50%;
+    cursor: inherit;
+  }
+
+  .topic-choice input:focus-visible {
+    outline: none;
+  }
+
+  .topic-choice input:checked::before {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: #193d35;
+    content: '';
+  }
+
+  .prompt-stage {
+    display: grid;
+    padding: clamp(1.15rem, 4.6vw, 3.55rem);
+    border: 1px solid #345348;
+    border-radius: clamp(0.95rem, 2vw, 1.45rem);
+    background: radial-gradient(ellipse at 85% 130%, #465840, transparent 70%), #193d35;
+    color: #fbf3e2;
+    box-shadow: 0 0.75rem 2rem rgb(26 56 48 / 0.12);
+  }
+
+  .conversation-prompt {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+    visibility: hidden;
+  }
+
+  .conversation-prompt[data-discovery-prompt='time'] {
+    visibility: visible;
+  }
+
+  .discovery-interactive:has(input:not([value='time']):checked) [data-discovery-prompt='time'] {
+    visibility: hidden;
+  }
+
+  .discovery-interactive:has(input[value='disagreements']:checked) [data-discovery-prompt='disagreements'],
+  .discovery-interactive:has(input[value='future']:checked) [data-discovery-prompt='future'] {
+    visibility: visible;
+  }
+
+  .prompt-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-block-end: 0.7rem;
+    color: #f3c27f;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .prompt-label::before {
+    inline-size: 1.55rem;
+    block-size: 1px;
+    background: currentColor;
+    content: '';
+  }
+
+  .conversation-prompt h3 {
+    max-inline-size: 31ch;
+    font-size: clamp(1.55rem, 3.65vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.19;
+    text-wrap: balance;
+  }
+
+  .conversation-prompt:dir(rtl) h3 {
+    max-inline-size: 18em;
+    line-height: 1.5;
+  }
+
+  .prompt-reflection {
+    display: grid;
+    gap: 0.24rem;
+    margin-block-start: clamp(1rem, 3vw, 1.95rem);
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid #718678;
+    color: #e5e9db;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .prompt-reflection strong {
+    color: #f4cb92;
+    font-weight: 700;
+  }
+
+  @media (min-width: 46rem) {
+    .discovery-heading {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    }
+
+    .discovery-interactive {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .topic-choice input {
+      appearance: auto;
+    }
+
+    .topic-choice input:checked::before {
+      content: none;
+    }
+
+    .topic-choice:has(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+
+  @supports not selector(:has(*)) {
+    .discovery-interactive {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .topic-chooser {
+      display: none;
+    }
+
+    .prompt-stage {
+      gap: 1.85rem;
+    }
+
+    .conversation-prompt {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+</style>

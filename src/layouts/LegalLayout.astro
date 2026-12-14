@@ -25,11 +25,15 @@ function segments(text: string): { text: string; placeholder: boolean }[] {
   <PageHero eyebrow={eyebrow} title={h1} intro={intro} />
 
   <section class="py-12 sm:py-16">
-    <div class="container-x">
-      <div class="prose-raein mx-auto max-w-3xl">
+    <div class="container-x legal-grid">
+      <nav class="legal-index" aria-label={locale === 'fa' ? 'فهرست بخش‌ها' : 'On this page'}>
+        <h2>{locale === 'fa' ? 'در این صفحه' : 'On this page'}</h2>
+        <ol>{sections.map((section, i) => <li><a href={`#section-${i + 1}`}>{section.title}</a></li>)}</ol>
+      </nav>
+      <div class="prose-raein legal-body">
         {subtitle && <p class="text-sm text-slate-500">{segments(subtitle).map((s) => (s.placeholder ? <span class="placeholder-tag">{s.text}</span> : s.text))}</p>}
-        {sections.map((section) => (
-          <section>
+        {sections.map((section, i) => (
+          <section id={`section-${i + 1}`}>
             <h2>{section.title}</h2>
             {section.paragraphs.map((paragraph) => (
               <p>{segments(paragraph).map((s) => (s.placeholder ? <span class="placeholder-tag">{s.text}</span> : s.text))}</p>
@@ -48,3 +52,15 @@ function segments(text: string): { text: string; placeholder: boolean }[] {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .legal-grid { display: grid; align-items: start; gap: clamp(2rem,4vw,4rem); }
+  .legal-index { border-block: 1px solid #d5cbb7; padding-block: 1rem; }
+  .legal-index h2 { font-weight: 700; color: #233d2e; margin-block-end: .6rem; }
+  .legal-index a { display: block; padding-block: .32rem; line-height: 1.55; color: #46564a; font-size: .9rem; }
+  .legal-index a:hover { color: #714820; text-decoration: underline; }
+  .legal-body { max-width: 48rem; min-width: 0; overflow-wrap: anywhere; }
+  .legal-body > section { scroll-margin-top: 6rem; }
+  .legal-body > section + section { margin-block-start: 2rem; border-block-start: 1px solid #ded5c4; }
+  @media (min-width: 840px) { .legal-grid { grid-template-columns: minmax(13rem,.35fr) minmax(0,1fr); } .legal-index { position: sticky; top: 5.2rem; max-height: 78svh; overflow-y: auto; } }
+</style>

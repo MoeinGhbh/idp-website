@@ -1,16 +1,20 @@
 ---
 import { pagePath, t, type Locale } from '@/i18n';
+import type { PartnerPath } from '@/i18n/partners';
 
 interface Props {
   locale: Locale;
   placement?: string;
   id?: string;
+  interest?: PartnerPath;
+  endpoint?: string;
+  submitLabel?: string;
   /** Light = on a dark/sage background. */
   tone?: 'default' | 'light';
 }
-const { locale, placement = 'final', id = 'waitlist-form', tone = 'default' } = Astro.props;
+const { locale, placement = 'final', id = 'waitlist-form', tone = 'default', interest, submitLabel } = Astro.props;
 const d = t(locale);
-const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
+const endpoint = Astro.props.endpoint ?? import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
 const emailId = `${id}-email`;
 const light = tone === 'light';
 ---
@@ -20,6 +24,8 @@ const light = tone === 'light';
   class="waitlist-form relative w-full max-w-md"
   action={endpoint || undefined}
   method="post"
+  enctype={interest ? 'multipart/form-data' : undefined}
+  data-skip-attribution={interest ? 'true' : undefined}
   novalidate
   data-locale={locale}
   data-placement={placement}
@@ -46,11 +52,12 @@ const light = tone === 'light';
       ]}
     />
     <button type="submit" class="btn-primary shrink-0" data-cta={placement}>
-      <span data-label>{d.form.submit}</span>
+      <span data-label>{submitLabel ?? d.form.submit}</span>
     </button>
   </div>
 
   <input type="hidden" name="locale" value={locale} />
+  {interest && <input type="hidden" name="interest" value={interest} />}
   {/* Honeypot: real users never see or fill this. */}
   <div class="absolute -start-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
     <label for={`${id}-website`}>Website</label>

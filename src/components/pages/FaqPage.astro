@@ -17,13 +17,13 @@ const allItems = p.groups.flatMap((g) => g.items);
 ---
 
 <BaseLayout locale={locale} title={d.meta.faq.title} description={d.meta.faq.description} jsonLd={graph(faqJsonLd(allItems))}>
-  <PageHero eyebrow={d.nav.faq} title={p.h1} intro={p.intro} />
+  <PageHero variant="faq" eyebrow={d.nav.faq} title={p.h1} intro={p.intro} />
 
   <Section>
-    <div class="mx-auto max-w-3xl space-y-12">
+    <div class="mx-auto max-w-5xl">
       {p.groups.map((group, i) => (
-        <div class="reveal">
-          <h2 class="mb-4 text-2xl font-bold">{group.title}</h2>
+        <div class="reveal grid gap-4 border-t border-slate-900/15 py-7 first:border-t-0 first:pt-0 sm:py-10 lg:grid-cols-[minmax(10rem,0.4fr)_minmax(0,1fr)] lg:gap-10">
+          <h2 class="text-2xl font-bold tracking-tight lg:pt-3">{group.title}</h2>
           <FaqAccordion items={group.items} group={`faq-${i}`} />
         </div>
       ))}
@@ -31,7 +31,7 @@ const allItems = p.groups.flatMap((g) => g.items);
   </Section>
 
   <Section tone="sand" padding="tight">
-    <div class="reveal mx-auto flex max-w-3xl flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="reveal mx-auto flex max-w-5xl flex-col items-start gap-4 border-s-2 border-sage-600 ps-6 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h2 class="text-2xl font-bold">{p.stillQuestions.h2}</h2>
         <p class="mt-1 text-slate-700">{p.stillQuestions.body}</p>

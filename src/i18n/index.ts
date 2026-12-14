@@ -23,6 +23,8 @@ export const routes: Record<PageKey, string> = {
   home: '',
   howItWorks: 'how-it-works',
   mentors: 'mentors',
+  relationships: 'relationships',
+  'growth-partner': 'growth-partner',
   pricing: 'pricing',
   faq: 'faq',
   blog: 'blog',

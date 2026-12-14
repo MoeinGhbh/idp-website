@@ -6,8 +6,13 @@ interface Props {
 const { class: className, size = 32 } = Astro.props;
 ---
 
-<svg class={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect width="64" height="64" rx="19" fill="#263e35"></rect>
-  <path d="M17 46C34 45 45 35 47 17C30 18 19 29 17 46ZM17 46l17-17" fill="#f3c79c" stroke="#f3c79c" stroke-width="2.5" stroke-linecap="round"></path>
-  <circle cx="19" cy="21" r="3" fill="#f3c79c"></circle>
+<svg class:list={['raein-mark', className]} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <use href="/mark.svg#raein" />
 </svg>
+
+<style>
+  :global(.chapter-header) .raein-mark, :global(.film-header) .raein-mark, :global(.site-footer) .raein-mark {
+    --raein-ink: #fff1d2;
+    --raein-point: #f3bd83;
+  }
+</style>

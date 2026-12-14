@@ -8,23 +8,156 @@ interface Props {
   id?: string;
   placement?: string;
 }
+
 const { locale, id = 'waitlist', placement = 'final' } = Astro.props;
-const d = t(locale);
+const { final } = t(locale);
+const showJourney = placement === 'final';
 ---
 
-<section id={id} class="scroll-mt-20 py-16 sm:py-24">
+<section id={id} class="waitlist-cta" aria-labelledby={`${id}-title`}>
   <div class="container-x">
-    <div class="reveal relative rounded-[2rem] bg-slate-900 px-6 py-12 text-sand-50 sm:px-12 sm:py-16">
-      <div class="relative grid items-center gap-10 lg:grid-cols-2">
-        <div>
-          <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{d.final.h2}</h2>
-          <p class="mt-4 text-lg text-sand-50/80">{d.final.sub}</p>
-          <StoreBadges locale={locale} tone="light" class="mt-6" />
+    <div class:list={['waitlist-panel', { 'waitlist-panel--journey': showJourney }]}>
+      <div class="waitlist-content">
+        <div class="waitlist-heading">
+          <h2 id={`${id}-title`}>{final.h2}</h2>
+          <p>{final.sub}</p>
         </div>
-        <div class="lg:justify-self-end">
+        <div class="waitlist-controls">
           <WaitlistForm locale={locale} placement={placement} id={`${id}-form`} tone="light" />
         </div>
+        <div class="waitlist-stores">
+          <StoreBadges locale={locale} tone="light" />
+        </div>
       </div>
+      {showJourney && (
+        <div class="waitlist-visual" aria-hidden="true">
+          <img src="/media/raein-journey.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        </div>
+      )}
     </div>
   </div>
 </section>
+
+<style>
+  .waitlist-cta {
+    background: #f9f4e9;
+    padding-block: 1rem clamp(4rem, 8vw, 7rem);
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .waitlist-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    border: 1px solid #c2976438;
+    background: radial-gradient(ellipse at 0% 100%, #304231, transparent 70%), #132820;
+    color: #fbf1dd;
+  }
+
+  .waitlist-panel:dir(rtl) {
+    background: radial-gradient(ellipse at 100% 100%, #304231, transparent 70%), #132820;
+  }
+
+  .waitlist-content {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    min-inline-size: 0;
+    padding: clamp(1.4rem, 5vw, 4.15rem);
+  }
+
+  h2 {
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.65rem, 4.75vw, 4.65rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  h2:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(2.05rem, 4.05vw, 3.9rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.3;
+  }
+
+  .waitlist-heading p {
+    max-inline-size: 45ch;
+    margin-block-start: 0.9rem;
+    color: #dfd6c3;
+    line-height: 1.7;
+  }
+
+  .waitlist-controls :global(input[type='email']) {
+    min-inline-size: 0;
+    background: #fbf3e5;
+  }
+
+  .waitlist-controls :global(button[type='submit']) {
+    background: #edbe85;
+    color: #211b13;
+  }
+
+  .waitlist-controls :global(button[type='submit']:hover) {
+    background: #f5d2a3;
+  }
+
+  .waitlist-stores {
+    padding-block-start: 0.35rem;
+  }
+
+  .waitlist-visual {
+    position: relative;
+    min-block-size: 9.5rem;
+    overflow: hidden;
+    border-block-start: 1px solid #c2976440;
+    background: #362d20;
+  }
+
+  .waitlist-visual img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 2.35;
+    object-fit: cover;
+    object-position: center 57%;
+  }
+
+  .waitlist-visual::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: linear-gradient(0deg, #0d1d1494, transparent 70%);
+  }
+
+  @media (min-width: 850px) {
+    .waitlist-panel--journey {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.38fr);
+    }
+
+    .waitlist-panel:not(.waitlist-panel--journey) .waitlist-content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .waitlist-panel:not(.waitlist-panel--journey) .waitlist-controls {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    .waitlist-visual {
+      border-block-start: 0;
+      border-inline-start: 1px solid #c2976440;
+    }
+
+    .waitlist-visual img {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      aspect-ratio: auto;
+      object-position: 43% center;
+    }
+  }
+</style>

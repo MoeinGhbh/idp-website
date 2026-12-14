@@ -3,6 +3,7 @@
 /* Agent skill folders and audit output contain class names in prose; keep them out of the CSS scan. */
 @source not '../../.agents';
 @source not '../../.hallmark';
+@source not '../../.codex';
 
 @theme {
   --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
@@ -236,8 +237,8 @@
 }
 
 /* Persian (Arabic script): letters join, so they are never tracked, and dots and marks need taller leading.
-   Unlayered so it wins over the tracking-* / leading-* utilities that suit the Latin version. */
-html[lang='fa'] [class*='tracking-'] {
+   Unlayered so it wins over tracking-* utilities and scoped component styles written for the Latin version. */
+html[lang='fa'] :is([class*='tracking-'], h1, h2, h3, h4, p, a, button, span, li, dt, dd, label, summary) {
   letter-spacing: 0;
 }
 html[lang='fa'] :is(h1, h2, h3) {

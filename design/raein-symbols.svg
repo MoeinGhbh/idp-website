@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780" viewBox="0 0 1160 780" font-family="Inter,Segoe UI,Arial,sans-serif">
+<title>Raein — رائین</title><desc>Raein brand mark, six product symbols and interface icons. Brand preview.</desc>
+<rect width="1160" height="780" fill="#f6f1e7"/>
+<rect x="36" y="36" width="1088" height="267" rx="3" fill="#192f26"/>
+<svg x="82" y="79" width="177" height="177" viewBox="0 0 48 48" style="--raein-ink:#fff1d2;--raein-point:#f3bd83">
+    <path fill="#213e33" style="fill:var(--raein-ink,#213e33)" d="M33 5l7 4c3 14-8 31-26 33l-7-2c16-5 26-16 26-27zM9 31c11-2 16-10 15-17l6-4c2 14-8 25-21 27l-5-3z"/>
+    <path fill="#a96c42" style="fill:var(--raein-point,#a96c42)" d="m15 12 5 5-5 5-5-5z"/>
+  </svg>
+<text x="298" y="173" font-family="Georgia,serif" font-size="90" fill="#fff1d2">Raein</text>
+<text x="300" y="237" font-family="Vazirmatn,Tahoma,sans-serif" font-size="48" fill="#f3bd83">رائین</text>
+<path d="M673 78v179" stroke="#607367"/>
+<g fill="#e1dfce" font-size="16"><text x="730" y="116">Brand mark at interface sizes</text></g>
+<svg x="731" y="172" width="16" height="16" viewBox="0 0 48 48" style="--raein-ink:#fff1d2;--raein-point:#f3bd83">
+    <path fill="#213e33" style="fill:var(--raein-ink,#213e33)" d="M33 5l7 4c3 14-8 31-26 33l-7-2c16-5 26-16 26-27zM9 31c11-2 16-10 15-17l6-4c2 14-8 25-21 27l-5-3z"/>
+    <path fill="#a96c42" style="fill:var(--raein-point,#a96c42)" d="m15 12 5 5-5 5-5-5z"/>
+  </svg><svg x="806" y="164" width="24" height="24" viewBox="0 0 48 48" style="--raein-ink:#fff1d2;--raein-point:#f3bd83">
+    <path fill="#213e33" style="fill:var(--raein-ink,#213e33)" d="M33 5l7 4c3 14-8 31-26 33l-7-2c16-5 26-16 26-27zM9 31c11-2 16-10 15-17l6-4c2 14-8 25-21 27l-5-3z"/>
+    <path fill="#a96c42" style="fill:var(--raein-point,#a96c42)" d="m15 12 5 5-5 5-5-5z"/>
+  </svg><svg x="889" y="156" width="32" height="32" viewBox="0 0 48 48" style="--raein-ink:#fff1d2;--raein-point:#f3bd83">
+    <path fill="#213e33" style="fill:var(--raein-ink,#213e33)" d="M33 5l7 4c3 14-8 31-26 33l-7-2c16-5 26-16 26-27zM9 31c11-2 16-10 15-17l6-4c2 14-8 25-21 27l-5-3z"/>
+    <path fill="#a96c42" style="fill:var(--raein-point,#a96c42)" d="m15 12 5 5-5 5-5-5z"/>
+  </svg><svg x="981" y="140" width="48" height="48" viewBox="0 0 48 48" style="--raein-ink:#fff1d2;--raein-point:#f3bd83">
+    <path fill="#213e33" style="fill:var(--raein-ink,#213e33)" d="M33 5l7 4c3 14-8 31-26 33l-7-2c16-5 26-16 26-27zM9 31c11-2 16-10 15-17l6-4c2 14-8 25-21 27l-5-3z"/>
+    <path fill="#a96c42" style="fill:var(--raein-point,#a96c42)" d="m15 12 5 5-5 5-5-5z"/>
+  </svg>
+<g font-size="14" fill="#e1dfce"><text x="730" y="227">16 px</text><text x="805" y="227">24 px</text><text x="889" y="227">32 px</text><text x="982" y="227">48 px</text></g><path d="M36 324h345" stroke="#c3c4b5"/>
+  <svg x="43" y="359" width="68" height="68" viewBox="0 0 48 48"><path d="M6 37V24C6 13 13 6 24 6H35L30 11H25C16 11 11 17 11 25V32L6 37ZM14 38V26C14 18 18 14 26 14H35L30 19H27C22 19 19 22 19 27V33L14 38ZM22 40V29C22 24 25 22 29 22H34L29 27Q27 27 27 30V35L22 40Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M37 29L42 34L37 39L32 34Z"/></svg>
+  <text x="139" y="383" fill="#213e33" font-family="Georgia,serif" font-size="25">Self-discovery</text>
+  <text x="139" y="416" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">خودشناسی</text><path d="M401 324h345" stroke="#c3c4b5"/>
+  <svg x="408" y="359" width="68" height="68" viewBox="0 0 48 48"><path d="M6 39V15L15 6H34L29 12H18L12 18V33ZM15 39C23 38 28 33 30 27L37 20V27C35 37 25 43 15 39Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M35 9L40 14L35 19L30 14Z"/></svg>
+  <text x="504" y="383" fill="#213e33" font-family="Georgia,serif" font-size="25">Milestone</text>
+  <text x="504" y="416" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">هدف</text><path d="M766 324h345" stroke="#c3c4b5"/>
+  <svg x="773" y="359" width="68" height="68" viewBox="0 0 48 48"><path d="M5 34C9 33 11 29 13 25C16 18 22 16 28 17L24 22C20 22 18 24 16 29C13 36 9 39 4 39ZM15 39C23 38 27 31 29 24C31 18 35 14 42 13L38 20C35 22 34 26 32 30C28 38 22 42 15 39Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M16 12L20 16L16 20L12 16ZM35 3L40 8L35 13L30 8Z"/></svg>
+  <text x="869" y="383" fill="#213e33" font-family="Georgia,serif" font-size="25">Mentorship</text>
+  <text x="869" y="416" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">منتورینگ</text><path d="M36 467h345" stroke="#c3c4b5"/>
+  <svg x="43" y="502" width="68" height="68" viewBox="0 0 48 48"><path d="M5 17C10 10 18 10 24 17L34 28Q37 31 42 26C39 36 32 38 26 31L17 21C13 16 10 15 5 19ZM43 16C39 9 32 8 26 14L24 16L28 21L31 18Q37 12 43 19ZM23 33L20 30L15 34Q8 39 4 31C4 40 11 44 19 38Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M16 23L20 27L16 31L12 27Z"/></svg>
+  <text x="139" y="526" fill="#213e33" font-family="Georgia,serif" font-size="25">Romantic partner</text>
+  <text x="139" y="559" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">شریک عاطفی</text><path d="M401 467h345" stroke="#c3c4b5"/>
+  <svg x="408" y="502" width="68" height="68" viewBox="0 0 48 48"><path d="M4 35L10 28C17 28 20 24 23 18L29 12C29 20 25 28 20 31C16 34 11 35 4 35ZM11 41L18 35C25 35 29 30 31 25L38 17C38 26 34 33 28 37C23 40 18 41 11 41Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M36 5L41 10L36 15L31 10Z"/></svg>
+  <text x="504" y="526" fill="#213e33" font-family="Georgia,serif" font-size="25">Growth partner</text>
+  <text x="504" y="559" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">همراه رشد</text><path d="M766 467h345" stroke="#c3c4b5"/>
+  <svg x="773" y="502" width="68" height="68" viewBox="0 0 48 48"><path d="M5 8C14 8 22 12 25 19L25 25C20 19 13 15 5 15ZM5 18C13 18 21 22 25 29V36C20 29 13 25 5 25ZM5 28C13 28 20 32 25 39C21 37 16 35 10 35H5ZM28 19L42 7V14L28 26ZM28 29L42 17V24L28 36Z" fill="#213e33" fill-rule="evenodd"/><path fill="#a3653b" d="M37 29L42 34L37 39L32 34Z"/></svg>
+  <text x="869" y="526" fill="#213e33" font-family="Georgia,serif" font-size="25">Journal</text>
+  <text x="869" y="559" fill="#506356" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19">یادداشت‌ها</text><path d="M36 618h1088" stroke="#b3b8a8"/><text x="42" y="671" fill="#304e3e" font-size="19">Interface icons</text><svg x="262" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M4 27C14 28 23 24 30 19L20 12L26 10L44 20L28 36L24 33L32 24C23 30 13 33 4 32Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="277" y="711" font-size="14" text-anchor="middle" fill="#506356">Forward</text><svg x="387" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M23 4L29 8C27 16 26 23 27 30L34 22L39 26L25 43L10 28L14 23L21 30C19 22 20 12 23 4Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="402" y="711" font-size="14" text-anchor="middle" fill="#506356">Down</text><svg x="512" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M5 24L10 19L19 27C23 22 31 15 42 9L40 16C32 22 25 29 19 38Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="527" y="711" font-size="14" text-anchor="middle" fill="#506356">Check</text><svg x="637" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M6 10H42V32L34 39H6ZM11 15L23 24L35 15ZM11 20V34H31L37 29V20L23 30Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="652" y="711" font-size="14" text-anchor="middle" fill="#506356">Message</text><svg x="762" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M5 8H29L24 13H10V24L5 29ZM14 18H20L16 23H11ZM23 19H43V34H37L35 39L31 34H22ZM27 24V29H38V24Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="777" y="711" font-size="14" text-anchor="middle" fill="#506356">Language</text><svg x="887" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M6 10H43L38 15H6ZM6 22H37L32 27H6ZM6 34H31L26 39H6Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="902" y="711" font-size="14" text-anchor="middle" fill="#506356">Menu</text><svg x="1012" y="643" width="33" height="33" viewBox="0 0 48 48"><path d="M6 16L11 12L24 24L37 12L42 15L24 35Z" fill="#213e33" fill-rule="evenodd"/></svg><text x="1027" y="711" font-size="14" text-anchor="middle" fill="#506356">Expand</text></svg>

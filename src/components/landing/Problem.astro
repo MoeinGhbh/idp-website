@@ -1,26 +1,151 @@
 ---
 import { t, type Locale } from '@/i18n';
-import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
 
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
-const d = t(locale);
+const { problem } = t(locale);
 ---
 
-<Section tone="sand">
-  <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-    <SectionHeading eyebrow={d.problem.eyebrow} title={d.problem.h2} body={d.problem.body} />
-    <ul class="grid gap-3">
-      {d.problem.chips.map((chip, i) => (
-        <li class="reveal card flex items-center gap-3 px-5 py-4" data-delay={String(i + 1)}>
-          <span class="text-sm text-slate-500 line-through decoration-terracotta-500/60">{chip.from}</span>
-          <svg class="h-5 w-5 shrink-0 text-sage-600 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
-          <span class="font-medium text-slate-900">{chip.to}</span>
-        </li>
-      ))}
-    </ul>
+<section class="starting-point" aria-labelledby="starting-point-title">
+  <div class="container-x starting-point-grid">
+    <div class="starting-point-copy">
+      <p class="starting-point-eyebrow">{problem.eyebrow}</p>
+      <h2 id="starting-point-title">{problem.h2}</h2>
+      <p class="starting-point-body">{problem.body}</p>
+      <ul class="starting-point-pairs">
+        {problem.chips.map(({ from, to }) => (
+          <li>
+            <span class="starting-point-from">{from}</span>
+            <RaeinSymbol name="forward" size={18} />
+            <strong>{to}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="starting-point-visual" aria-hidden="true">
+      <img src="/images/editorial/reflection.webp" alt="" width="724" height="724" loading="lazy" decoding="async" />
+    </div>
   </div>
-</Section>
+</section>
+
+<style>
+  .starting-point {
+    background: radial-gradient(ellipse at 82% 26%, #e8d9c1 0%, transparent 58%), #f4ede0;
+    color: #172a22;
+    padding-block: clamp(4.5rem, 9.5vw, 8.5rem);
+  }
+
+  .starting-point-grid {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6.5rem);
+  }
+
+  .starting-point-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #805027;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .starting-point-eyebrow::before {
+    content: '';
+    inline-size: 1.75rem;
+    border-block-start: 1px solid currentColor;
+  }
+
+  h2 {
+    margin-block: 0.85rem 0;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.65rem, 5.2vw, 4.9rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+h2:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(2.05rem, 4.4vw, 4.25rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.3;
+  }
+
+  .starting-point-body {
+    max-inline-size: 52ch;
+    margin-block: 1.35rem 0;
+    color: #435045;
+    line-height: 1.8;
+  }
+
+  .starting-point-pairs {
+    margin-block-start: 1.8rem;
+    border-block-end: 1px solid #ad8e674a;
+  }
+
+  .starting-point-pairs li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) 1rem minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.55rem, 1.3vw, 1.1rem);
+    border-block-start: 1px solid #ad8e674a;
+    padding-block: 0.9rem;
+    font-size: clamp(0.82rem, 1.45vw, 0.95rem);
+  }
+
+  .starting-point-from {
+    color: #625c4e;
+    text-decoration: line-through;
+    text-decoration-color: #966a4c;
+  }
+
+  .starting-point-pairs :global(.raein-symbol) {
+    color: #805027;
+  }
+
+  .starting-point-pairs strong {
+    font-weight: 500;
+  }
+
+  .starting-point-visual {
+    position: relative;
+    isolation: isolate;
+    margin-inline-end: 0.65rem;
+  }
+
+  .starting-point-visual::before {
+    position: absolute;
+    z-index: -1;
+    content: '';
+    inset: 0.65rem -0.65rem -0.65rem 0.65rem;
+    border: 1px solid #a87b4c85;
+  }
+
+  .starting-point-visual:dir(rtl)::before {
+    inset: 0.65rem 0.65rem -0.65rem -0.65rem;
+  }
+
+  .starting-point-visual img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 5 / 4;
+    background: #4a3d2c;
+    object-fit: cover;
+  }
+
+  @media (min-width: 800px) {
+    .starting-point-grid {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    .starting-point-visual img {
+      aspect-ratio: 5 / 5.6;
+    }
+  }
+</style>

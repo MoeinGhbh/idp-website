@@ -1,0 +1,17 @@
+---
+import { drawingFor, type SymbolName } from '@/lib/symbols';
+
+interface Props { name: SymbolName; size?: number; class?: string }
+const { name, size = 32, class: className } = Astro.props;
+const { body, accent } = drawingFor(name);
+---
+<svg class:list={['raein-symbol', className]} data-symbol={name} width={size} height={size}
+  viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d={body} fill-rule="evenodd" />
+  {accent && <path d={accent} fill="var(--symbol-accent, currentColor)" />}
+</svg>
+
+<style>
+  .raein-symbol { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+  [data-symbol='forward']:dir(rtl) { transform: scaleX(-1); }
+</style>

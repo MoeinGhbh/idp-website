@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { t, type Locale } from '@/i18n';
 import PageHero from '@/components/PageHero.astro';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
 import Section from '@/components/Section.astro';
 import Placeholder from '@/components/Placeholder.astro';
 
@@ -12,34 +13,31 @@ const { locale } = Astro.props;
 const d = t(locale);
 const p = d.pages.contact;
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
-const icons = {
-  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
-  people: 'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-9 10a5 5 0 0 1 10 0',
-  press: 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h4',
-};
 const cards = [
-  { ...p.email, icon: icons.mail, subject: '' },
-  { ...p.mentors, icon: icons.people, subject: locale === 'fa' ? 'درخواست منتوری' : 'Mentor application' },
-  { ...p.press, icon: icons.press, subject: locale === 'fa' ? 'رسانه و همکاری' : 'Press / partnership' },
-];
+  { ...p.email, symbol: 'message', subject: '' },
+  { ...p.mentors, symbol: 'mentorship', subject: locale === 'fa' ? 'درخواست منتوری' : 'Mentor application' },
+  { ...p.press, symbol: 'journal', subject: locale === 'fa' ? 'رسانه و همکاری' : 'Press / partnership' },
+] as const;
 const mailto = (subject: string) => (email ? `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}` : undefined);
 ---
 
 <BaseLayout locale={locale} title={d.meta.contact.title} description={d.meta.contact.description} hasWaitlist={false}>
-  <PageHero eyebrow={d.nav.contact} title={p.h1} intro={p.intro} />
+  <PageHero variant="contact" eyebrow={d.nav.contact} title={p.h1} intro={p.intro} />
 
   <Section>
-    <ul class="grid gap-5 md:grid-cols-3">
+    <ul class="mx-auto max-w-5xl divide-y divide-slate-900/15 border-y border-slate-900/15">
       {cards.map((card, i) => (
-        <li class="reveal card flex flex-col p-6" data-delay={String(i)}>
-          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={card.icon}></path></svg>
+        <li class="reveal grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 py-6 sm:gap-x-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:py-8" data-delay={String(i)}>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full border border-sage-700/25 bg-sage-100 text-sage-700">
+            <RaeinSymbol name={card.symbol} size={24} class="shrink-0" />
           </span>
-          <h2 class="mt-5 text-xl font-bold">{card.title}</h2>
-          <p class="mt-2 flex-1 text-slate-700">{card.body}</p>
-          <p class="mt-5">
+          <div class="min-w-0">
+            <h2 class="text-xl font-bold">{card.title}</h2>
+            <p class="mt-2 max-w-xl text-slate-700">{card.body}</p>
+          </div>
+          <p class="col-start-2 md:col-start-auto">
             {email ? (
-              <a href={mailto(card.subject)} class="font-medium text-sage-700 underline underline-offset-4" dir="ltr" data-no-utm>{email}</a>
+              <a href={mailto(card.subject)} class="inline-block max-w-full break-all rounded-sm py-2 font-medium text-sage-700 underline underline-offset-4 hover:text-slate-950" dir="ltr" data-no-utm>{email}</a>
             ) : (
               <Placeholder label={p.email.placeholder} />
             )}
@@ -47,6 +45,6 @@ const mailto = (subject: string) => (email ? `mailto:${email}${subject ? `?subje
         </li>
       ))}
     </ul>
-    <p class="reveal mt-8 text-center text-sm text-slate-500">{p.responseNote}</p>
+    <p class="reveal mx-auto mt-6 max-w-5xl text-sm text-slate-500">{p.responseNote}</p>
   </Section>
 </BaseLayout>

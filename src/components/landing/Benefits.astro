@@ -1,31 +1,126 @@
 ---
 import { t, type Locale } from '@/i18n';
-import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
-const d = t(locale);
-const icons = [
-  'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1',
-  'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-9 10a5 5 0 0 1 10 0M20 8v6m3-3h-6',
-  'M4 17c3-1 4-6 8-6s5 5 8 4M4 7h4m8 0h4',
-];
+const { benefits } = t(locale);
 ---
 
-<Section>
-  <SectionHeading eyebrow={d.benefits.eyebrow} title={d.benefits.h2} align="center" />
-  <ul class="mt-12 grid gap-5 md:grid-cols-3">
-    {d.benefits.items.map((item, i) => (
-      <li class="reveal rounded-2xl border border-slate-900/8 bg-sand-100/60 p-6 sm:p-7" data-delay={String(i)}>
-        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-terracotta-600 shadow-card">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}></path></svg>
-        </span>
-        <h3 class="mt-5 text-xl font-bold text-slate-900">{item.title}</h3>
-        <p class="mt-2 leading-relaxed text-slate-700">{item.body}</p>
-      </li>
-    ))}
-  </ul>
-</Section>
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="container-x">
+    <header class="benefits-heading">
+      <p>{benefits.eyebrow}</p>
+      <h2 id="benefits-title">{benefits.h2}</h2>
+    </header>
+    <div class="benefits-layout">
+      <div class="benefits-visual" aria-hidden="true">
+        <img src="/images/editorial/direction.webp" alt="" width="724" height="724" loading="lazy" decoding="async" />
+      </div>
+      <ul class="benefits-list">
+        {benefits.items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background: radial-gradient(ellipse at 18% 0%, #294235, transparent 56%), #132820;
+    color: #fbf1dd;
+    padding-block: clamp(4.5rem, 9.5vw, 8.5rem);
+  }
+
+  .benefits-heading {
+    margin-block-end: clamp(2.15rem, 5vw, 4.25rem);
+  }
+
+  .benefits-heading p {
+    color: #edbd82;
+    font-weight: 500;
+    font-size: 0.78rem;
+  }
+h2 {
+    max-inline-size: 19ch;
+    margin-block-start: 0.85rem;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.6rem, 5.2vw, 5.35rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  h2:lang(fa) {
+    max-inline-size: 21ch;
+    font-family: var(--font-fa);
+    font-size: clamp(2.05rem, 4.35vw, 4.35rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: normal;
+  }
+
+  .benefits-layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5.5rem);
+  }
+
+  .benefits-visual {
+    position: relative;
+    border: 1px solid #e8ba7a64;
+    padding: 0.4rem;
+  }
+
+  .benefits-visual img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1.16;
+    background: #433224;
+    object-fit: cover;
+  }
+
+  .benefits-list {
+    border-block-start: 1px solid #e8ba7a58;
+  }
+
+  .benefits-list li {
+    padding-block: clamp(1.05rem, 2.2vw, 1.65rem);
+    border-block-end: 1px solid #e8ba7a58;
+  }
+
+  h3 {
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(1.65rem, 2.7vw, 2.45rem);
+    line-height: 1.14;
+    font-weight: 400;
+  }
+
+  h3:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .benefits-list p {
+    max-inline-size: 42ch;
+    margin-block-start: 0.5rem;
+    color: #dfd6c3;
+    font-size: 0.97rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 760px) {
+    .benefits-layout {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+  }
+</style>
