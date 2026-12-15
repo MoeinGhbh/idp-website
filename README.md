@@ -71,11 +71,23 @@ In GTM: require `analytics_storage` for GA4 tags; require `ad_storage` + `ad_use
 - [ ] Verify with a rejected session that **no** request reaches Google or Meta; then use GTM Preview and Meta Test Events to confirm `generate_lead` after a real signup, including after a language switch.
 - [ ] Run Lighthouse (mobile) on `/` and `/en/` — target ≥ 95 performance.
 
+## Design skills (`.agents/skills/`)
+
+Agent skills installed with `npx skills add <repo> --agent github-copilot`; Copilot picks them up automatically in this workspace. They are excluded from Tailwind's source scan in `global.css` (`@source not`).
+
+| Skill | Source | Use here |
+| --- | --- | --- |
+| `hallmark` | `nutlope/hallmark` | `node .agents/skills/hallmark/scripts/sloplint.mjs src --genre editorial --render --url http://localhost:4321/ --url http://localhost:4321/en/` audits the built pages (needs `npm run preview`, Chrome and a global `puppeteer-core`). `--before` / `--kept` prove a restyle dropped no link, field or heading. |
+| `unslop` | `heydamir/unslop` | Polish pass for existing screens; its `references/rtl.md` rules (no letter-spacing or italic on Persian, 1.3+ heading leading, one digit system, logical properties) are the house rules for the FA locale. |
+| `21st`, `21st-*` | `21st-dev/claude-code-plugin` | `npx -y @21st-dev/cli check <paths>` for an offline UI lint; `find` for layout references (React components themselves are not used — this site ships no framework). |
+| `hairline-create` / `hairline-adopt` | `lucasmarkes/hairline` | Builds a standalone interactive line figure (e.g. from `public/mark.svg`) as a single HTML file for pitches/social. Not embedded: its engine (~30 KB JS) would break the JS budget below. |
+| `astryx` | `meta/astryx` (CLI `@astryxdesign/cli`) | Reference only. Astryx is a React 19 component library; the skill itself says to keep an existing non-Astryx stack. |
+
 ## Notes
 
+- Type runs on three weights only (400 body, 500 labels/buttons, 700 headings). On the FA locale, `global.css` zeroes every `tracking-*` utility and raises heading line-height to 1.3: Persian letters join, so they must never be tracked, and Vazirmatn's dots need the room.
+- No blurred colour washes, hue gradients, uppercase tracked labels or em dashes in marketing copy; the only decoration is the `.bg-grain` dot pattern. Legal, consent and `<title>` text is left exactly as written.
 - Interactivity (consent banner, waitlist form, reveal animations, CTA tracking) ships as one small vanilla `<script>` bundle (~7 KB); no UI framework is loaded. The FAQ accordion is native `<details>`.
 - All layout uses CSS logical properties (`ms-/me-/ps-/pe-/start-/end-`) so components mirror automatically between RTL and LTR.
 - Reveal animations honour `prefers-reduced-motion` and never hide content without JavaScript; the hero is never animated so LCP is unaffected. Lighthouse occasionally samples a card mid-fade and reports a contrast "failure" on inner pages — it is a timing artefact of the 300 ms fade, not a real contrast issue (all text passes 4.5:1 at full opacity).
 - Raein is positioned as a personal-growth/mentorship tool, **not** a medical or mental-health service; keep copy free of health claims, invented testimonials, ratings or user counts.
-
-# idp-website

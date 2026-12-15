@@ -10,6 +10,9 @@ export const en = {
     home: 'Home',
     howItWorks: 'How it works',
     mentors: 'Mentors',
+    partners: 'Find a partner',
+    relationships: 'Romantic partner',
+    'growth-partner': 'Growth partner',
     pricing: 'Pricing',
     blog: 'Blog',
     faq: 'FAQ',
@@ -37,10 +40,18 @@ export const en = {
   },
 
   meta: {
+    relationships: {
+      title: 'Finding a partner for a lasting relationship | Raein',
+      description: 'Explore Raein’s approach to meeting someone for a serious relationship. Try conversation prompts about values, everyday life and what matters to you.',
+    },
+    'growth-partner': {
+      title: 'Find a growth and accountability partner | Raein',
+      description: 'Explore peer accountability with Raein. Choose a weekly check-in and try an invitation you can share with someone working towards a goal of their own.',
+    },
     home: {
       title: 'Raein — Your growth, on your own path',
       description:
-        'Raein helps you understand yourself, choose one clear goal, and move forward step by step with a mentor. Join the waitlist.',
+        'Build a personal growth path with a mentor, explore meeting someone for a serious relationship, or try a weekly check-in with a growth partner.',
     },
     howItWorks: {
       title: 'How Raein works — Self-discovery, one goal, a mentor',
@@ -82,17 +93,16 @@ export const en = {
   },
 
   hero: {
-    eyebrow: 'Personal growth with a mentor by your side',
-    h1a: 'Your growth,',
-    h1b: 'on your own path.',
-    sub: 'Raein helps you understand yourself, choose one clear goal, and move forward step by step with a mentor — because the way to the same milestone is different for every person.',
-    bullets: ['A short self-discovery assessment', 'One goal that fits this season of your life', '1-on-1 guidance that adapts as you go'],
+    eyebrow: 'Personal growth with a mentor',
+    h1a: 'One goal.',
+    h1b: 'Two paths.',
+    sub: 'Get to know yourself, choose a goal that matters to you, and work with a Raein mentor to find your next step.',
   },
 
   problem: {
     eyebrow: 'The problem with generic plans',
-    h2: 'One destination, many different paths.',
-    body: 'Most self-improvement plans are written for “everyone.” But you start from a point that is only yours — your history, your time, your constraints. When the map doesn’t match your starting point, even the right goal feels out of reach.',
+    h2: 'Where are you starting from?',
+    body: 'Most self-improvement plans are written for “everyone.” But you start from a point that is only yours: your history, your time, your constraints. When the map doesn’t match your starting point, even the right goal feels out of reach.',
     chips: [
       { from: 'The same recipe for all', to: 'Your starting point' },
       { from: 'A fixed checklist', to: 'Your pace' },
@@ -110,27 +120,38 @@ export const en = {
       },
       {
         title: 'Choose a milestone',
-        body: 'From suggested paths, you pick one goal that makes sense for this season of your life — not ten goals for someday.',
+        body: 'From suggested paths, you pick one goal that makes sense for this season of your life, not ten goals for someday.',
       },
       {
         title: 'Progress with a mentor',
-        body: '1-on-1 sessions, light weekly check-ins, and a next step that is adjusted to what actually happened — not what a template expected.',
+        body: '1-on-1 sessions, light weekly check-ins, and a next step that is adjusted to what actually happened, not what a template expected.',
       },
     ],
     link: 'See the full process',
   },
 
   walkthrough: {
-    eyebrow: 'Inside the app',
-    h2: 'Calm screens for a clear next step.',
-    body: 'No streaks to protect, no noisy dashboards. Just where you are, where you’re heading, and who is with you.',
-    screens: [
-      { title: 'Self-discovery', caption: 'A gentle assessment that maps your starting point.' },
-      { title: 'Your goal', caption: 'Pick one milestone and see the path that fits you.' },
-      { title: 'Mentor chat', caption: 'Ask, reflect, and plan with a real person.' },
-      { title: 'Weekly review', caption: 'See what moved, then set the next small step.' },
-    ],
-    note: 'Illustrative interface. Replace with approved app screenshots before launch.',
+    eyebrow: 'Try a sample journey',
+    title: 'One goal, two ways to start',
+    intro: 'Choose a starting point to see what you could try this week and what your mentor might ask afterward.',
+    preview: 'Raein concept preview',
+    goalLabel: 'Sample goal',
+    goal: 'Speak in front of others with more confidence',
+    choiceLabel: 'How would you like to start?',
+    firstStep: 'First step',
+    mentorQuestion: 'Mentor question',
+    paths: {
+      solo: {
+        label: 'Practice on my own',
+        step: 'Record a one-minute introduction and listen back once.',
+        question: 'Which part felt easier after you said it out loud?',
+      },
+      friend: {
+        label: 'Start with a friend',
+        step: 'Give a one-minute introduction to a friend and ask what came across clearly.',
+        question: 'What did your friend notice that surprised you?',
+      },
+    },
   },
 
   benefits: {
@@ -163,7 +184,7 @@ export const en = {
       },
       {
         q: 'How is my mentor chosen?',
-        a: 'Matching is based on your goal, your starting point, and the preferences you share in the assessment — for example language, availability, and the kind of support you prefer. You can request a change if it isn’t a fit.',
+        a: 'Matching is based on your goal, your starting point, and the preferences you share in the assessment, for example language, availability, and the kind of support you prefer. You can request a change if it isn’t a fit.',
       },
       {
         q: 'How much time does it take each week?',
@@ -194,7 +215,7 @@ export const en = {
     emailPlaceholder: 'you@example.com',
     submit: 'Join the waitlist',
     submitting: 'Sending…',
-    success: 'You’re on the list — welcome. We’ll be in touch on launch day.',
+    success: 'You’re on the list. We’ll be in touch on launch day.',
     error: 'Something went wrong. Please try again in a moment.',
     invalid: 'Please enter a valid email address.',
     unavailable: 'The waitlist opens shortly. Please check back soon.',
@@ -278,7 +299,7 @@ export const en = {
       steps: [
         {
           title: 'Understand yourself',
-          body: 'You begin with a short, honest assessment — not a personality label, but a map of your starting point.',
+          body: 'You begin with a short, honest assessment: not a personality label, but a map of your starting point.',
           details: [
             'Reflective questions about energy, time, and what has worked before',
             'Takes about ten minutes; you can pause and return',
@@ -300,13 +321,13 @@ export const en = {
           details: [
             '1-on-1 sessions at a rhythm you set together',
             'Light weekly reviews instead of daily pressure',
-            'Honest adjustments — slower, faster, or sideways when needed',
+            'Honest adjustments: slower, faster, or sideways when needed',
           ],
         },
       ],
       differs: {
         h2: 'Why the path differs from person to person',
-        body: 'Someone with a free hour each morning and someone caring for a parent at night can want the very same milestone. The destination is shared; the terrain is not. Raein’s job is to find the route that fits your terrain — and to change it when the terrain changes.',
+        body: 'Someone with a free hour each morning and someone caring for a parent at night can want the very same milestone. The destination is shared; the terrain is not. Raein’s job is to find the route that fits your terrain, and to change it when the terrain changes.',
       },
       cta: 'Join the waitlist',
     },
@@ -318,14 +339,14 @@ export const en = {
         h2: 'What a mentor does',
         body: 'In every session, your mentor focuses on three things:',
         points: [
-          'Clarify — help you name what you actually want and what is in the way',
-          'Choose — turn that into one next step that fits your week',
-          'Review — look at what happened without judgement, then adjust',
+          'Clarify: help you name what you actually want and what is in the way',
+          'Choose: turn that into one next step that fits your week',
+          'Review: look at what happened without judgement, then adjust',
         ],
       },
       matching: {
         h2: 'How matching works',
-        body: 'Matching uses your goal, your starting point from the assessment, your language, your availability, and the style of support you prefer. If it isn’t a fit, you can request a different mentor at any time — no explanation needed.',
+        body: 'Matching uses your goal, your starting point from the assessment, your language, your availability, and the style of support you prefer. If it isn’t a fit, you can request a different mentor at any time, no explanation needed.',
       },
       standards: {
         h2: 'Standards every mentor follows',
@@ -349,7 +370,7 @@ export const en = {
 
     pricing: {
       h1: 'Pricing',
-      intro: 'Raein will offer simple monthly plans. Final prices are being confirmed and will be announced before launch — waitlist members hear first.',
+      intro: 'Raein will offer simple monthly plans. Final prices are being confirmed and will be announced before launch; waitlist members hear first.',
       notice: 'Prices shown below are placeholders and will be replaced before the site goes live.',
       plans: [
         {
@@ -374,8 +395,15 @@ export const en = {
 
     faq: {
       h1: 'Frequently asked questions',
-      intro: 'If your question isn’t here, write to us — we read everything.',
+      intro: 'If your question isn’t here, write to us. We read everything.',
       groups: [
+        {
+          title: 'Finding a partner',
+          items: [{
+            q: 'How do the two partner paths differ?',
+            a: 'The romantic path is for people seeking a serious relationship. A growth partner is a peer you check in with as you each work on a personal goal. You can try both exercises on the site now. Introductions are in development.',
+          }],
+        },
         {
           title: 'About Raein',
           items: [
@@ -443,7 +471,7 @@ export const en = {
       ],
       stillQuestions: {
         h2: 'Still have a question?',
-        body: 'Write to us and a person — not a bot — will answer.',
+        body: 'Write to us and a person, not a bot, will answer.',
         cta: 'Contact us',
       },
     },
@@ -459,7 +487,7 @@ export const en = {
 
     contact: {
       h1: 'Contact',
-      intro: 'Questions, ideas, or a story you want to share — we would like to hear it.',
+      intro: 'Questions, ideas, or a story you want to share: we would like to hear it.',
       email: {
         title: 'Email us',
         body: 'For anything about the app, the waitlist, or your data.',
@@ -496,6 +524,7 @@ export const en = {
             'Server logs (IP address, user agent, timestamp, requested URL) — to deliver the site securely. Legal basis: legitimate interest (Art. 6(1)(f) GDPR).',
             'Waitlist data (email address, chosen language, and — if present in the URL you arrived from — campaign parameters such as utm_source, utm_campaign, gclid, fbclid) — to notify you about launch and understand which campaigns bring members. Legal basis: consent (Art. 6(1)(a)) for the notification; legitimate interest (Art. 6(1)(f)) for campaign attribution.',
             'Contact messages (email address and the content of your message) — to answer you. Legal basis: legitimate interest or pre-contractual steps (Art. 6(1)(b)/(f)).',
+            'If you ask for an email when romantic or growth partner introductions open, the signup form sends your email address, language and chosen path for that notification. The exercises on those pages do not collect your answers.',
             'Analytics and advertising data (see section 4) — only with your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).',
           ],
         },

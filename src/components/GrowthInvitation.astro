@@ -1,0 +1,64 @@
+---
+import type { Locale } from '@/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = locale === 'fa' ? {
+  title: 'اولین قرار هفتگی‌تان را بساز',
+  intro: 'کدام روش به برنامهٔ هر دوی شما می‌خورد؟ یکی را انتخاب کن. می‌توانی همین امروز متن دعوت را برای کسی که می‌شناسی بفرستی.',
+  legend: 'نوع قرار هفتگی',
+  message: 'پیام کوتاه', call: 'تماس ده‌دقیقه‌ای', label: 'متن پیشنهادی برای دعوت',
+  messages: [
+    'دوست داری جمعه‌ها یک پیام کوتاه برای هم بفرستیم؟ هر کدام بگوییم این هفته چه قدمی برداشتیم، کجا گیر کردیم و هفتهٔ بعد چه کاری از دستمان برمی‌آید. دو هفته امتحان کنیم؟',
+    'این هفته ده دقیقه وقت داری دربارهٔ هدف‌هایمان حرف بزنیم؟ پنج دقیقه برای تو، پنج دقیقه برای من. هر کدام یک قدم کوچک انتخاب کنیم و جمعهٔ بعد از هم بپرسیم چطور پیش رفت.',
+  ],
+} : {
+  title: 'Make your first check-in',
+  intro: 'What could you both fit into an ordinary week? Pick a format, then use the invitation with someone you already know.',
+  legend: 'Weekly check-in format',
+  message: 'Short message', call: 'Ten-minute call', label: 'An invitation to send',
+  messages: [
+    'Want to trade a short message on Fridays? We could each share one thing we tried, where we got stuck and one thing to do next week. Shall we try it for two weeks?',
+    'Do you have ten minutes this week to talk about our goals? Five minutes for you, five for me. We could each pick one small step, then call next Friday to see how it went.',
+  ],
+};
+---
+<section class="workshop" aria-labelledby="invitation-title" id="try-it">
+  <div class="container-x workshop-grid">
+    <div>
+      <h2 id="invitation-title">{copy.title}</h2>
+      <p class="workshop-intro">{copy.intro}</p>
+    </div>
+    <fieldset class="invitation">
+      <legend>{copy.legend}</legend>
+      <input id="format-message" class="sr-only" type="radio" name="check-in-format" checked />
+      <label for="format-message">{copy.message}</label>
+      <input id="format-call" class="sr-only" type="radio" name="check-in-format" />
+      <label for="format-call">{copy.call}</label>
+      <div class="letter" aria-live="polite">
+        <p class="letter-label">{copy.label}</p>
+        <blockquote class="message">{copy.messages[0]}</blockquote>
+        <blockquote class="call">{copy.messages[1]}</blockquote>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<style>
+  .workshop { padding-block: clamp(3.2rem, 8vw, 7rem); background: #e7eadf; color: #19392d; scroll-margin-block-start: 4rem; }
+  .workshop-grid { display: grid; align-items: center; gap: clamp(2.2rem, 6vw, 6rem); }
+  h2 { font: 500 clamp(2.5rem, 5vw, 4.7rem)/1.07 var(--font-editorial, Georgia), serif; text-wrap: balance; }
+  h2:lang(fa) { font-family: var(--font-fa); line-height: 1.4; font-weight: 500; }
+  .workshop-intro { margin-block-start: 1rem; max-width: 39ch; color: #405748; line-height: 1.9; }
+  .invitation { min-inline-size: 0; border: 0; }
+  legend { margin-block-end: .7rem; font-size: .9rem; font-weight: 500; }
+  label { display: inline-flex; cursor: pointer; margin: .2rem; padding: .6rem 1rem; border: 1px solid #6c8172; border-radius: 2rem; }
+  input:checked + label { background: #19392d; color: #fff9e9; }
+  input:focus-visible + label { outline: 3px solid #865725; outline-offset: 3px; }
+  .letter { margin-block-start: 1.4rem; padding: clamp(1.3rem, 3.2vw, 2.8rem); background: #fff9e9; border-inline-start: .3rem solid #b78a51; box-shadow: .2rem .35rem 0 #cfd6c9; }
+  .letter-label { color: #78552e; font-weight: 500; font-size: .86rem; }
+  blockquote { margin-block-start: .9rem; line-height: 1.7; font-size: clamp(1.07rem, 1.6vw, 1.4rem); }
+  .call, #format-call:checked ~ .letter .message { display: none; }
+  #format-call:checked ~ .letter .call { display: block; }
+  @media (min-width: 800px) { .workshop-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+</style>

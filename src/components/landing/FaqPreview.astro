@@ -1,27 +1,138 @@
 ---
 import { pagePath, t, type Locale } from '@/i18n';
-import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
 import FaqAccordion from '@/components/FaqAccordion.astro';
+import RaeinSymbol from '@/components/RaeinSymbol.astro';
 
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
-const d = t(locale);
+const { faq, cta } = t(locale);
 ---
 
-<Section id="faq">
-  <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+<section id="faq" class="faq-preview" aria-labelledby="faq-preview-title">
+  <div class="container-x faq-layout">
     <div>
-      <SectionHeading eyebrow={d.faq.eyebrow} title={d.faq.h2} body={d.faq.intro} />
-      <a href={pagePath(locale, 'faq')} class="reveal mt-6 inline-flex items-center gap-1.5 font-semibold text-sage-700 underline-offset-4 hover:underline">
-        {d.cta.seeAllFaq}
-        <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+      <p class="faq-eyebrow">{faq.eyebrow}</p>
+      <h2 id="faq-preview-title">{faq.h2}</h2>
+      <p class="faq-intro">{faq.intro}</p>
+      <a href={pagePath(locale, 'faq')} class="faq-link">
+        {cta.seeAllFaq}
+        <RaeinSymbol name="forward" size={19} />
       </a>
     </div>
-    <div class="reveal" data-delay="1">
-      <FaqAccordion items={d.faq.items} group="landing-faq" />
-    </div>
+    <FaqAccordion items={faq.items} group="landing-faq" class="landing-faq" />
   </div>
-</Section>
+</section>
+
+<style>
+  .faq-preview {
+    background: #f9f4e9;
+    color: #172a22;
+    padding-block: clamp(4.5rem, 9.5vw, 8rem);
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .faq-layout {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6.25rem);
+  }
+
+  .faq-eyebrow {
+    color: #805027;
+    font-weight: 500;
+    font-size: 0.78rem;
+  }
+h2 {
+    margin-block-start: 0.85rem;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.75rem, 5vw, 4.75rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  h2:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(2.1rem, 4.25vw, 4rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.35;
+  }
+
+  .faq-intro {
+    margin-block-start: 1.15rem;
+    color: #435045;
+    line-height: 1.7;
+  }
+
+  .faq-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.85rem;
+    color: #754719;
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .faq-link:hover {
+    color: #4b2d14;
+  }
+
+  .faq-layout :global(.landing-faq) {
+    border: 0;
+    border-block: 1px solid #ad8e6770;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .faq-layout :global(.landing-faq details) {
+    border-color: #ad8e6770;
+  }
+
+  .faq-layout :global(.landing-faq summary) {
+    padding-inline: clamp(0.65rem, 2vw, 1rem);
+    color: #172a22;
+  }
+
+  .faq-layout :global(.landing-faq summary:hover),
+  .faq-layout :global(.landing-faq details[open]) {
+    background: #eee3d285;
+  }
+
+  .faq-layout :global(.landing-faq details > div) {
+    padding-inline: clamp(0.65rem, 2vw, 1rem);
+    color: #435045;
+  }
+
+  @media (min-width: 760px) {
+    .faq-layout {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      align-items: start;
+    }
+
+    .faq-layout > div:first-child {
+      padding-block-start: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-link :global(.raein-symbol) {
+      transition: translate 180ms ease-out;
+    }
+
+    .faq-link:hover :global(.raein-symbol) {
+      translate: 0.2rem;
+    }
+
+    .faq-link:hover :global(.raein-symbol:dir(rtl)) {
+      translate: -0.2rem;
+    }
+  }
+</style>

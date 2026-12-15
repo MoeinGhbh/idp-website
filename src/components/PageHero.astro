@@ -1,18 +1,103 @@
 ---
+import JournalImprint from './JournalImprint.astro';
+import KineticStudy from './KineticStudy.astro';
+
 interface Props {
   eyebrow?: string;
   title: string;
   intro?: string;
+  variant?: 'mentors' | 'pricing' | 'journal' | 'faq' | 'contact' | 'journey' | 'guide';
 }
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrow, title, intro, variant = 'guide' } = Astro.props;
+const locale = Astro.url.pathname.startsWith('/en/') ? 'en' : 'fa';
 ---
 
-<section class="bg-grain border-b border-slate-900/6">
-  <div class="container-x py-14 sm:py-20">
-    <div class="max-w-3xl">
-      {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
-      <h1 class="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{title}</h1>
-      {intro && <p class="mt-5 text-lg leading-relaxed text-slate-700 sm:text-xl">{intro}</p>}
+<section class="chapter-hero" data-chapter={variant}>
+  <div class="chapter-grid">
+    <div class="chapter-copy">
+      {eyebrow && eyebrow !== title && <p class="chapter-label">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {intro && <p class="chapter-intro">{intro}</p>}
+      <slot />
     </div>
+    {variant !== 'guide' && (
+      <div class="chapter-gallery">
+        {variant === 'journal' ? <JournalImprint /> : <KineticStudy {variant} {locale} />}
+      </div>
+    )}
   </div>
 </section>
+
+<style>
+  .chapter-hero {
+    --chapter-ground: #101f1b;
+    --chapter-glow: rgb(97 133 102 / .16);
+    border-block-end: 1px solid #40473c;
+    background: radial-gradient(ellipse at 75% 15%, var(--chapter-glow), transparent 62%), var(--chapter-ground);
+    color: #fff8e9;
+    overflow: clip;
+  }
+  .chapter-hero[data-chapter=pricing], .chapter-hero[data-chapter=journey] {
+    --chapter-ground: #26241d;
+    --chapter-glow: rgb(171 123 67 / .18);
+  }
+  .chapter-hero[data-chapter=journal], .chapter-hero[data-chapter=faq] {
+    --chapter-ground: #282520;
+    --chapter-glow: rgb(135 116 93 / .18);
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: clamp(2rem,4vw,5rem);
+    align-items: center;
+    max-width: 91rem;
+    margin-inline: auto;
+    padding: clamp(2.15rem,4vw,4.2rem) clamp(1.25rem,6vw,6rem);
+  }
+  .chapter-copy { min-width: 0; padding-block: 1.7rem; }
+  .chapter-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-block-end: 1.15rem;
+    font-weight: 500;
+    font-size: .85rem;
+    color: #ebc88e;
+  }
+  .chapter-label::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+  .chapter-copy h1 {
+    font-size: clamp(2.45rem, 4.7vw, 4.65rem);
+    line-height: 1.13;
+    letter-spacing: -.055em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  :global(html[lang=fa]) .chapter-copy h1 { line-height: 1.4; letter-spacing: 0; font-weight: 700; }
+  .chapter-intro {
+    max-width: 49ch;
+    margin-block-start: 1.15rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+    color: #e1dfd1;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+  }
+  .chapter-gallery { position: relative; aspect-ratio: 1.53; min-width: 0; overflow: hidden; border-radius: .55rem; }
+  .chapter-hero[data-chapter=guide] {
+    background: #e9e3d4;
+    color: #1b3127;
+    border-color: #c9c4b5;
+  }
+  [data-chapter=guide] .chapter-grid { display: block; max-width: 78rem; }
+  [data-chapter=guide] .chapter-copy { max-width: 55rem; }
+  [data-chapter=guide] .chapter-label { color: #775328; }
+  [data-chapter=guide] .chapter-intro { max-width: 65ch; color: #445248; }
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter-copy h1 { animation: chapter-arrive .55s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes chapter-arrive { from { transform: translateY(.22em); opacity: .4; } }
+  }
+  @media (max-width: 760px) {
+    .chapter-grid { grid-template-columns: 1fr; gap: .8rem; padding-block: 1.25rem; }
+    .chapter-copy { padding-block: 1.1rem; }
+    .chapter-gallery { aspect-ratio: 1.9; }
+  }
+</style>

@@ -2,3 +2,5 @@ node_modules/
 dist/
 .astro/
 .env
+# Hallmark audit output (screenshots, before/after records)
+.hallmark/

@@ -1,0 +1,394 @@
+---
+type Variant = 'mentors' | 'pricing' | 'journal' | 'faq' | 'contact' | 'journey' | 'guide';
+
+interface Props {
+  variant: Variant;
+  locale?: 'en' | 'fa';
+}
+
+const { variant, locale = Astro.url.pathname.startsWith('/en') ? 'en' : 'fa' } = Astro.props;
+const studies = {
+  mentors: 'dialogue',
+  contact: 'dialogue',
+  journey: 'direction',
+  pricing: 'direction',
+  journal: 'reflection',
+  faq: 'reflection',
+  guide: 'direction',
+} as const;
+const study = studies[variant];
+const pause = locale === 'fa' ? 'توقف حرکت' : 'Pause animation';
+const resume = locale === 'fa' ? 'ادامه حرکت' : 'Resume animation';
+---
+
+<div class="kinetic-study" data-kinetic-study={study}>
+  <img src={`/images/editorial/${study}.webp`} alt="" fetchpriority="high" decoding="async" />
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" class="kinetic-control" aria-label={pause} title={pause} data-pause={pause} data-resume={resume}>
+    <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M9 5v14m6-14v14" />
+    </svg>
+    <svg class="resume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="m9 5 10 7-10 7z" />
+    </svg>
+  </button>
+</div>
+
+<style>
+  .kinetic-study {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #211e19;
+  }
+
+  .kinetic-study img,
+  .kinetic-study canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kinetic-study img {
+    object-fit: cover;
+  }
+
+  .kinetic-study canvas,
+  .kinetic-control {
+    visibility: hidden;
+  }
+
+  .kinetic-study[data-ready] canvas,
+  .kinetic-study[data-ready] .kinetic-control {
+    visibility: visible;
+  }
+
+  .kinetic-control {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #fff7ea;
+    background: #211b15e8;
+    border: 1px solid #fff7ea88;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .kinetic-control:hover {
+    background: #423225;
+  }
+
+  .kinetic-control svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .kinetic-control .resume-icon,
+  .kinetic-control[data-paused] .pause-icon {
+    display: none;
+  }
+
+  .kinetic-control[data-paused] .resume-icon {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kinetic-study canvas,
+    .kinetic-study .kinetic-control {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  type Vec = readonly [number, number, number];
+  type Color = readonly [number, number, number];
+  type Face = { points: Vec[]; color: Color; polish: number };
+  type Study = 'dialogue' | 'direction' | 'reflection';
+
+  const TAU = 2 * Math.PI;
+  const brass: Color = [171, 116, 56];
+  const copper: Color = [173, 97, 63];
+  const silver: Color = [156, 169, 159];
+  const ivory: Color = [224, 202, 163];
+
+  function rotate([x, y, z]: Vec, pitch: number, yaw: number, roll = 0): Vec {
+    const xp = x * Math.cos(yaw) + z * Math.sin(yaw);
+    const zp = z * Math.cos(yaw) - x * Math.sin(yaw);
+    const yp = y * Math.cos(pitch) - zp * Math.sin(pitch);
+    return [
+      xp * Math.cos(roll) - yp * Math.sin(roll),
+      xp * Math.sin(roll) + yp * Math.cos(roll),
+      y * Math.sin(pitch) + zp * Math.cos(pitch),
+    ];
+  }
+
+  function band(
+    faces: Face[],
+    segments: number,
+    sample: (angle: number, edge: number) => Vec,
+    color: Color,
+    polish: number,
+  ) {
+    for (let i = 0; i < segments; i++) {
+      const first = (i / segments) * TAU;
+      const next = ((i + 1) / segments) * TAU;
+      faces.push({ points: [sample(first, -1), sample(next, -1), sample(next, 1), sample(first, 1)], color, polish });
+    }
+  }
+
+  function dialogue(time: number): Face[] {
+    const faces: Face[] = [];
+    for (let loop = 0; loop < 2; loop++) {
+      const phase = time * 0.27 + loop * Math.PI * 0.56;
+      const strand = (angle: number, edge: number, lip = 0): Vec => {
+        const twist = angle * 1.5 + phase;
+        const radius = 0.92 + 0.135 * edge * Math.cos(twist);
+        return rotate([
+          radius * Math.cos(angle) + (loop === 0 ? -0.31 : 0.31),
+          radius * Math.sin(angle) * 0.9,
+          0.24 * Math.sin(angle * 2 + phase) + 0.135 * edge * Math.sin(twist) + lip,
+        ], (loop === 0 ? -0.27 : 0.37) + 0.17 * Math.cos(phase), phase * 0.47, (loop === 0 ? -0.22 : 0.53));
+      };
+
+      band(faces, 96, strand, loop === 0 ? copper : silver, 55);
+      for (const edge of [-1, 1]) {
+        band(faces, 96, (angle, lip) => strand(angle, edge, lip * 0.015), loop === 0 ? brass : ivory, 70);
+      }
+    }
+    return faces;
+  }
+
+  function direction(time: number): Face[] {
+    const faces: Face[] = [];
+    for (let ring = 0; ring < 3; ring++) {
+      const rate = (ring % 2 === 0 ? 1 : -1) * (0.18 + ring * 0.105);
+      const turn = time * rate;
+      const radius = 0.88 + ring * 0.13;
+      const ringPoint = (angle: number, edge: number, depth = 0): Vec => {
+        const distance = radius + edge * 0.052;
+        return rotate([distance * Math.cos(angle), distance * Math.sin(angle), depth],
+          0.18 + Math.sin(turn + ring) * 0.78, turn + ring * 0.87, -0.33 + ring * 0.35);
+      };
+      band(faces, 72, ringPoint, ring === 1 ? copper : brass, 57);
+      band(faces, 72, (angle, edge) => ringPoint(angle, 1, edge * 0.023), brass, 65);
+      if (ring !== 2) continue;
+      for (let mark = 0; mark < 48; mark++) {
+        const angle = (mark / 48) * TAU;
+        faces.push({
+          points: [ringPoint(angle, 0.95, 0.026), ringPoint(angle + 0.013, 0.95, 0.026), ringPoint(angle + 0.013, mark % 4 === 0 ? -0.63 : -0.1, 0.026), ringPoint(angle, mark % 4 === 0 ? -0.63 : -0.1, 0.026)],
+          color: ivory,
+          polish: 15,
+        });
+      }
+    }
+
+    const pointer = (point: Vec) => rotate(point, 0.4 * Math.cos(time * 0.24), time * 0.31, time * 0.22 - 0.65);
+    const tip = pointer([0, -0.92, 0.035]);
+    const base = pointer([0, 0.74, 0.035]);
+    const pivot = pointer([0, 0, 0.11]);
+    for (const side of [-1, 1]) {
+      const join = pointer([side * 0.22, 0, 0.035]);
+      faces.push({ points: [tip, pivot, join], color: brass, polish: 54 });
+      faces.push({ points: [base, pivot, join], color: side === 1 ? copper : silver, polish: 38 });
+    }
+    return faces;
+  }
+
+  function reflection(time: number): Face[] {
+    const faces: Face[] = [];
+    for (let sheet = 0; sheet < 12; sheet++) {
+      const spread = 0.19 + 0.036 * Math.sin(time * 0.46);
+      const heading = (sheet - 5.5) * spread + 0.26 * Math.sin(time * 0.28);
+      const pagePoint = (across: number, along: number): Vec => {
+        const bend = 0.18 * Math.sin(along * Math.PI * 0.8) * (0.85 + across * 0.15);
+        const [x, y, z] = rotate([
+          across * (0.025 + along * 0.28) + along * along * 0.13,
+          -along * 1.67,
+          bend + (sheet - 5.5) * 0.045,
+        ], 0.29, time * 0.21, heading);
+        return [x, y + 0.71, z];
+      };
+
+      for (let row = 0; row < 20; row++) {
+        const a = row / 20;
+        const b = (row + 1) / 20;
+        for (const [left, right] of [[-1, 0], [0, 1]]) {
+          faces.push({
+            points: [pagePoint(left, a), pagePoint(left, b), pagePoint(right, b), pagePoint(right, a)],
+            color: sheet === 0 ? silver : ivory,
+            polish: 10,
+          });
+        }
+        faces.push({
+          points: [pagePoint(0.984, a), pagePoint(0.984, b), pagePoint(1, b), pagePoint(1, a)],
+          color: brass,
+          polish: 20,
+        });
+      }
+    }
+    return faces;
+  }
+
+  const generate = { dialogue, direction, reflection };
+  const backdrop: Record<Study, [string, string, string]> = {
+    dialogue: ['#6c5043', '#332922', '#171914'],
+    direction: ['#5b5140', '#29291e', '#151712'],
+    reflection: ['#626052', '#353a2d', '#171d19'],
+  };
+
+  function tone(points: Vec[], [r, g, b]: Color, polish: number) {
+    const [a, u, v] = points;
+    const [dx, dy, dz] = [u[0] - a[0], u[1] - a[1], u[2] - a[2]];
+    const [ex, ey, ez] = [v[0] - a[0], v[1] - a[1], v[2] - a[2]];
+    const nx = dy * ez - dz * ey;
+    const ny = dz * ex - dx * ez;
+    const nz = dx * ey - dy * ex;
+    const length = Math.hypot(nx, ny, nz) || 1;
+    const light = Math.min(1, Math.abs(nx * -0.36 + ny * -0.62 + nz * 0.69) / length);
+    const surface = 0.32 + light * 0.7;
+    // Two broad studio lights reflected along the moving metal. Sample the
+    // position too, so the highlight sweeps across even the flat compass dial.
+    const sweep = ny / length * 0.58 + a[0] * 0.46 - a[1] * 0.3;
+    const strip = Math.exp(-26 * (sweep - 0.16) ** 2) + 0.58 * Math.exp(-56 * (sweep + 0.6) ** 2);
+    const shine = (Math.pow(light, 9) * 0.6 + strip * 1.8) * polish;
+    return `rgb(${r * surface + shine}, ${g * surface + shine * 0.91}, ${b * surface + shine * 0.73})`;
+  }
+
+  function initialize(root: HTMLElement) {
+    const study = root.dataset.kineticStudy as Study;
+    const canvas = root.querySelector('canvas');
+    const control = root.querySelector('button');
+    const context = canvas?.getContext('2d', { alpha: false });
+    if (!canvas || !context || !control || !generate[study]) return;
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let previous = 0;
+    let time = 0;
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    let paused = false;
+    let stage: CanvasGradient;
+    let ground: CanvasGradient;
+
+    function draw(ctx: CanvasRenderingContext2D) {
+      ctx.fillStyle = stage;
+      ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      ctx.translate(width * 0.5, height * 0.77);
+      ctx.scale(Math.min(width * 0.72, height * 1.02), height * 0.19);
+      ctx.fillStyle = ground;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+
+      const scale = Math.min(width * 0.35, height * 0.37);
+      const faces = generate[study](time).map((face) => ({
+        ...face,
+        depth: face.points.reduce((sum, point) => sum + point[2], 0) / face.points.length,
+      })).sort((a, b) => a.depth - b.depth);
+
+      for (const face of faces) {
+        ctx.beginPath();
+        face.points.forEach(([x, y, z], index) => {
+          const perspective = 4.8 / (4.8 - z);
+          const sx = width * 0.5 + x * scale * perspective;
+          const sy = height * 0.46 + y * scale * perspective;
+          if (index === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.closePath();
+        const color = tone(face.points, face.color, face.polish);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.62;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    function tick(now: number) {
+      frame = 0;
+      if (!context || !shouldRun()) return;
+      if (!previous || now - previous >= 30) {
+        if (previous) time += Math.min((now - previous) / 1000, 0.1);
+        previous = now;
+        draw(context);
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    function shouldRun() {
+      return visible && width > 0 && height > 0 && !paused && !preference.matches && !document.hidden;
+    }
+
+    function sync() {
+      if (shouldRun()) {
+        if (!frame) {
+          previous = 0;
+          frame = window.requestAnimationFrame(tick);
+        }
+      } else if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    const resize = new ResizeObserver(([entry]) => {
+      if (!entry || !canvas || !context) return;
+      width = entry.contentRect.width;
+      height = entry.contentRect.height;
+      if (!width || !height) return;
+      const resolution = Math.min(window.devicePixelRatio || 1, 1.65);
+      canvas.width = Math.round(width * resolution);
+      canvas.height = Math.round(height * resolution);
+      context.setTransform(resolution, 0, 0, resolution, 0, 0);
+      stage = context.createRadialGradient(width * 0.42, height * 0.17, 0, width * 0.47, height * 0.28, Math.max(width, height) * 0.74);
+      backdrop[study].forEach((stop, i) => stage.addColorStop([0, 0.56, 1][i], stop));
+      ground = context.createRadialGradient(0, 0, 0, 0, 0, 0.84);
+      ground.addColorStop(0, '#0f100edb');
+      ground.addColorStop(1, '#0f100e00');
+      if (!preference.matches) {
+        draw(context);
+        root.dataset.ready = '';
+      }
+      sync();
+    });
+    resize.observe(root);
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    visibility.observe(root);
+    document.addEventListener('visibilitychange', sync);
+    preference.addEventListener('change', () => {
+      if (!preference.matches && width && height) {
+        draw(context);
+        root.dataset.ready = '';
+      }
+      sync();
+    });
+
+    control.addEventListener('click', () => {
+      paused = !paused;
+      control.toggleAttribute('data-paused', paused);
+      const label = (paused ? control.dataset.resume : control.dataset.pause) ?? '';
+      control.setAttribute('aria-label', label);
+      control.title = label;
+      sync();
+    });
+  }
+
+  if ('ResizeObserver' in window && 'IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-kinetic-study]').forEach(initialize);
+  }
+</script>

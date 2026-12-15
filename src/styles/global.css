@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Agent skill folders and audit output contain class names in prose; keep them out of the CSS scan. */
+@source not '../../.agents';
+@source not '../../.hallmark';
+@source not '../../.codex';
+
 @theme {
   --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-fa: 'Vazirmatn', 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, Tahoma, sans-serif;
@@ -25,6 +30,8 @@
   --color-terracotta-500: #c2704e;
   --color-terracotta-600: #a4583a;
   --color-terracotta-700: #87472e;
+
+  --color-grain: rgb(31 43 54 / 0.04);
 
   --shadow-soft: 0 10px 40px -12px rgb(31 43 54 / 0.18);
   --shadow-card: 0 1px 2px rgb(31 43 54 / 0.06), 0 8px 24px -12px rgb(31 43 54 / 0.12);
@@ -63,6 +70,16 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+  }
+  html, body {
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  h1, h2 {
+    text-wrap: balance;
   }
   html[lang='fa'] {
     font-family: var(--font-fa);
@@ -107,9 +124,22 @@
   .btn-primary,
   .btn-secondary,
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 select-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[color,background-color,border-color,transform] duration-200 select-none;
     min-height: 3rem;
     padding-inline: 1.5rem;
+  }
+  .btn:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-ghost:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled,
+  .btn-primary:disabled,
+  .btn-secondary:disabled,
+  .btn-ghost:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
   .btn-primary {
     @apply bg-terracotta-600 text-white hover:bg-terracotta-700 active:bg-terracotta-700;
@@ -126,7 +156,7 @@
     @apply text-sm;
   }
   .eyebrow {
-    @apply text-sm font-semibold tracking-wide text-sage-700;
+    @apply text-sm font-medium text-sage-700;
   }
   .card {
     @apply rounded-2xl border border-slate-900/8 bg-white/80 shadow-card;
@@ -142,7 +172,7 @@
     @apply mt-10 mb-3 text-2xl font-bold text-slate-900;
   }
   .prose-raein h3 {
-    @apply mt-8 mb-2 text-xl font-semibold text-slate-900;
+    @apply mt-8 mb-2 text-xl font-medium text-slate-900;
   }
   .prose-raein p {
     @apply my-4;
@@ -161,7 +191,7 @@
     @apply text-sage-700 underline underline-offset-4 hover:text-sage-600;
   }
   .prose-raein blockquote {
-    @apply my-6 border-s-4 border-sage-200 ps-4 text-slate-700 italic;
+    @apply my-6 border-s-4 border-sage-200 ps-4 text-slate-700;
   }
   .prose-raein strong {
     @apply text-slate-900;
@@ -201,7 +231,16 @@
     display: none;
   }
   .bg-grain {
-    background-image: radial-gradient(rgb(31 43 54 / 0.04) 1px, transparent 1px);
+    background-image: radial-gradient(var(--color-grain) 1px, transparent 1px);
     background-size: 22px 22px;
   }
+}
+
+/* Persian (Arabic script): letters join, so they are never tracked, and dots and marks need taller leading.
+   Unlayered so it wins over tracking-* utilities and scoped component styles written for the Latin version. */
+html[lang='fa'] :is([class*='tracking-'], h1, h2, h3, h4, p, a, button, span, li, dt, dd, label, summary) {
+  letter-spacing: 0;
+}
+html[lang='fa'] :is(h1, h2, h3) {
+  line-height: 1.3;
 }

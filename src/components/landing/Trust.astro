@@ -1,38 +1,100 @@
 ---
 import { t, type Locale } from '@/i18n';
-import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import Placeholder from '@/components/Placeholder.astro';
 
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
-const d = t(locale);
+const { trust } = t(locale);
 ---
 
-<Section tone="sand">
-  <SectionHeading eyebrow={d.trust.eyebrow} title={d.trust.h2} body={d.trust.body} align="center" />
-
-  <div class="mt-12 grid gap-5 md:grid-cols-2">
-    {[0, 1].map((i) => (
-      <figure class="reveal card flex min-h-44 flex-col justify-between p-6" data-delay={String(i)}>
-        <blockquote class="text-slate-700">
-          <Placeholder label={d.trust.userStory} />
-        </blockquote>
-        <figcaption class="mt-6 flex items-center gap-3">
-          <span class="h-10 w-10 rounded-full bg-sand-200" aria-hidden="true"></span>
-          <span class="h-3 w-28 rounded-full bg-sand-200" aria-hidden="true"></span>
-        </figcaption>
-      </figure>
-    ))}
-    {[0, 1].map((i) => (
-      <div class="reveal flex items-center gap-4 rounded-2xl border border-dashed border-slate-900/15 bg-white/50 p-5" data-delay={String(i + 2)}>
-        <span class="h-12 w-12 shrink-0 rounded-2xl bg-sage-100" aria-hidden="true"></span>
-        <Placeholder label={d.trust.mentorCredential} />
+<section class="trust" aria-labelledby="trust-title">
+  <div class="container-x">
+    <div class="trust-layout">
+      <div class="trust-visual" aria-hidden="true">
+        <img src="/images/editorial/dialogue.webp" alt="" width="724" height="724" loading="lazy" decoding="async" />
       </div>
-    ))}
+      <div class="trust-copy">
+        <p class="trust-eyebrow">{trust.eyebrow}</p>
+        <h2 id="trust-title">{trust.h2}</h2>
+        <p class="trust-body">{trust.body}</p>
+        <p class="trust-disclaimer">{trust.disclaimer}</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <p class="reveal mx-auto mt-10 max-w-2xl text-center text-sm text-slate-500">{d.trust.disclaimer}</p>
-</Section>
+<style>
+  .trust {
+    background: #f0e5d3;
+    color: #172a22;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .trust-layout {
+    display: grid;
+    gap: 1.8rem;
+  }
+
+  .trust-visual {
+    overflow: hidden;
+    background: #47382a;
+  }
+
+  .trust-visual img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .trust-eyebrow {
+    color: #805027;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+h2 {
+    margin-block-start: 0.7rem;
+    font-family: var(--font-editorial, Georgia), serif;
+    font-size: clamp(2.5rem, 4.6vw, 4.35rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  h2:lang(fa) {
+    font-family: var(--font-fa);
+    font-size: clamp(1.9rem, 3.8vw, 3.65rem);
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.35;
+  }
+
+  .trust-body {
+    max-inline-size: 47ch;
+    margin-block-start: 1.15rem;
+    color: #435045;
+    line-height: 1.75;
+  }
+
+  .trust-disclaimer {
+    max-inline-size: 57ch;
+    margin-block-start: 1.4rem;
+    border-block-start: 1px solid #ad8e6766;
+    padding-block-start: 1rem;
+    color: #605748;
+    font-size: 0.87rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 760px) {
+    .trust-layout {
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      align-items: center;
+      gap: clamp(2.5rem, 7vw, 6.25rem);
+    }
+  }
+</style>

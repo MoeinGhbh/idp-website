@@ -1,0 +1,154 @@
+---
+import { symbolPaths } from '@/lib/symbols';
+
+const { body, accent } = symbolPaths.journal;
+---
+
+<svg class="journal-imprint" viewBox="0 0 760 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ji-table" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#65513f" />
+      <stop offset=".48" stop-color="#3c372b" />
+      <stop offset="1" stop-color="#191d18" />
+    </linearGradient>
+    <linearGradient id="ji-cover" x2="1" y2=".88">
+      <stop stop-color="#606557" />
+      <stop offset=".46" stop-color="#465247" />
+      <stop offset="1" stop-color="#2a332a" />
+    </linearGradient>
+    <linearGradient id="ji-leaf" x2="1" y2=".9">
+      <stop stop-color="#f8edcd" />
+      <stop offset=".36" stop-color="#e6d5aa" />
+      <stop offset=".8" stop-color="#c5a67a" />
+      <stop offset="1" stop-color="#a9845f" />
+    </linearGradient>
+    <linearGradient id="ji-foil" x2=".95" y2="1">
+      <stop stop-color="#452719" />
+      <stop offset=".46" stop-color="#775132" />
+      <stop offset=".64" stop-color="#99743e" />
+      <stop offset=".8" stop-color="#5a3822" />
+      <stop offset="1" stop-color="#422719" />
+    </linearGradient>
+    <linearGradient id="ji-mesh" x2="1" y2=".85">
+      <stop stop-color="#f4d396" stop-opacity=".04" />
+      <stop offset=".55" stop-color="#f4d396" stop-opacity=".38" />
+      <stop offset="1" stop-color="#f4d396" stop-opacity=".05" />
+    </linearGradient>
+    <linearGradient id="ji-edge" x2="0" y2="1">
+      <stop stop-color="#d0aa76" />
+      <stop offset="1" stop-color="#65503a" />
+    </linearGradient>
+    <radialGradient id="ji-light" cx=".23" cy=".21" r=".78">
+      <stop stop-color="#ffc982" stop-opacity=".2" />
+      <stop offset=".58" stop-color="#d9b477" stop-opacity=".04" />
+      <stop offset="1" stop-color="#141611" stop-opacity=".25" />
+    </radialGradient>
+    <pattern id="ji-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <path d="M.6 0v4" stroke="#f3d9a8" stroke-opacity=".27" stroke-width=".55" />
+    </pattern>
+    <filter id="ji-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="41" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <filter id="ji-shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur stdDeviation="17" />
+    </filter>
+    <filter id="ji-edge-shadow" x="-20%" y="-25%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <clipPath id="ji-face-crop">
+      <path d="M3 0H529a4 4 0 0 1 4 4v309a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 3-4Z" />
+    </clipPath>
+  </defs>
+
+  <path fill="url(#ji-table)" d="M0 0h760v490H0z" />
+  <path fill="url(#ji-light)" d="M0 0h760v490H0z" />
+  <path d="M-90 330 720 38 826 132 4 462Z" fill="#946e43" opacity=".08" filter="url(#ji-shadow)" />
+  <path d="m-60 350 853-264m-807 333L822 141m-731 422L849 233" fill="none" stroke="#9d845e" stroke-width="1" opacity=".14" />
+  <path fill="#fff" d="M0 0h760v490H0z" opacity=".09" filter="url(#ji-texture)" style="mix-blend-mode: soft-light" />
+
+  <g transform="translate(80 105) matrix(1 -.13 .24 .94 0 0)">
+    <path d="M-28 25H572v353H-28Z" fill="#10120d" opacity=".83" filter="url(#ji-shadow)" />
+
+    <g class="journal-stock">
+      <path d="M-21 25H543l20 14v300l-13 28H-27V34Z" fill="#191e19" />
+      <path d="M-27 19H543l17 11v316l-10 13H-27Z" fill="url(#ji-cover)" stroke="#242b23" stroke-width="3" />
+      <path d="M-18 25h10v328h-10z" fill="#2a362b" opacity=".75" />
+      <path d="M-24 63h579M-24 344h579M544 33v314" fill="none" stroke="#d6c18d" opacity=".27" />
+      <path d="M-6 28h546v319H-6Z" fill="url(#ji-hatch)" opacity=".26" />
+      <path d="M-2 17h544v316H-2Z" fill="#1d2119" opacity=".77" filter="url(#ji-edge-shadow)" />
+      <path d="M0 12h540v319H0z" fill="url(#ji-edge)" stroke="#73603f" />
+      <path d="M1 316h538m-538 3h538m-538 3h538m-538 3h538m-538 3h538" stroke="#4e3a2a" stroke-width=".85" opacity=".73" />
+      <path d="M4 314h535m-535 4h535m-535 4h535m-535 4h535" stroke="#ecce99" stroke-width=".55" opacity=".55" />
+      <path d="M541 19v312" stroke="#dcc28a" stroke-opacity=".4" />
+    </g>
+
+    <g class="journal-proof">
+      <path d="M5 4h528v316H5z" fill="#4a3727" opacity=".6" filter="url(#ji-edge-shadow)" />
+      <g clip-path="url(#ji-face-crop)">
+        <path d="M0 0h533v317H0z" fill="url(#ji-leaf)" />
+        <path d="M0 0h533v317H0z" filter="url(#ji-texture)" opacity=".3" style="mix-blend-mode: multiply" />
+        <path d="M15 15h502v286H15z" fill="none" stroke="#fcf1c8" opacity=".61" />
+        <path d="M17 17h498v282H17z" fill="none" stroke="#694526" opacity=".34" />
+        <path d="M26 26h480v268H26z" fill="none" stroke="#7d5837" opacity=".13" />
+        <path d="M27 27v265m16 0V27m447 0v265m13-265v265" stroke="#846340" opacity=".14" />
+        <path d="M28 42h14v234H28zM490 42h12v234h-12z" fill="url(#ji-hatch)" opacity=".78" />
+        <path d="M29 36h472m0 251H29" stroke="#6e5535" opacity=".14" />
+        <path d="M28 30h53m369 0h53M28 287h53m369 0h53" stroke="#755536" opacity=".46" />
+        <path d="M29 25v12m472-12v12M29 281v13m472-13v13" stroke="#755536" opacity=".44" />
+        <path d="M0 0h533v317H0z" fill="url(#ji-light)" opacity=".55" />
+
+        <g transform="translate(133 28) scale(5.52)" stroke-linejoin="round">
+          <g class="journal-registration" transform="translate(1.05 1.15)">
+            <path d={body} fill="#40291c" opacity=".39" />
+            <path d={body} fill="#fff1cd" opacity=".73" transform="translate(.1 .2)" />
+            {accent && <path d={accent} fill="#fff0c4" opacity=".55" transform="translate(.16 .2)" />}
+          </g>
+          <g>
+            <path d={body} fill="#38271b" opacity=".65" transform="translate(.15 .21)" />
+            <path d={body} fill="url(#ji-foil)" stroke="#62442a" stroke-width=".08" />
+            <path d={body} fill="url(#ji-mesh)" opacity=".8" />
+            {accent && (
+              <g>
+                <path d={accent} fill="#4c301b" opacity=".67" transform="translate(.18 .2)" />
+                <path d={accent} fill="#9c7139" stroke="#674427" stroke-width=".09" />
+                <path d={accent} fill="url(#ji-mesh)" opacity=".87" />
+              </g>
+            )}
+          </g>
+        </g>
+      </g>
+      <path d="M5 1h523m1 313H4" fill="none" stroke="#fff0ca" opacity=".59" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .journal-imprint {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .journal-proof {
+      animation: journal-settle 2.8s cubic-bezier(.14,.66,.28,1) both;
+    }
+
+    .journal-registration {
+      animation: journal-register 2.25s .28s cubic-bezier(.23,.72,.24,1) both;
+    }
+
+    @keyframes journal-settle {
+      from { transform: translate(-13px, -6px); }
+      to { transform: translate(0, 0); }
+    }
+
+    @keyframes journal-register {
+      from { opacity: .46; }
+      to { opacity: 1; }
+    }
+  }
+</style>

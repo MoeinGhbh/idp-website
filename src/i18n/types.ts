@@ -4,6 +4,8 @@ export type PageKey =
   | 'home'
   | 'howItWorks'
   | 'mentors'
+  | 'relationships'
+  | 'growth-partner'
   | 'pricing'
   | 'faq'
   | 'blog'
@@ -32,6 +34,9 @@ export interface Dictionary {
     home: string;
     howItWorks: string;
     mentors: string;
+    partners: string;
+    relationships: string;
+    'growth-partner': string;
     pricing: string;
     blog: string;
     faq: string;
@@ -65,7 +70,6 @@ export interface Dictionary {
     h1a: string;
     h1b: string;
     sub: string;
-    bullets: string[];
   };
 
   problem: {
@@ -84,10 +88,15 @@ export interface Dictionary {
 
   walkthrough: {
     eyebrow: string;
-    h2: string;
-    body: string;
-    screens: { title: string; caption: string }[];
-    note: string;
+    title: string;
+    intro: string;
+    preview: string;
+    goalLabel: string;
+    goal: string;
+    choiceLabel: string;
+    firstStep: string;
+    mentorQuestion: string;
+    paths: Record<'solo' | 'friend', { label: string; step: string; question: string }>;
   };
 
   benefits: {

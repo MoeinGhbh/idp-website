@@ -1,31 +1,337 @@
 ---
 import { t, type Locale } from '@/i18n';
+import Logo from '@/components/Logo.astro';
 import Section from '@/components/Section.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import PhoneMockup from '@/components/PhoneMockup.astro';
 
 interface Props {
   locale: Locale;
 }
+
 const { locale } = Astro.props;
-const d = t(locale);
-const screens = ['assessment', 'goal', 'mentor', 'review'] as const;
+const copy = t(locale).walkthrough;
+
+const paths = ['solo', 'friend'] as const;
 ---
 
-<Section tone="sage" class="overflow-hidden">
-  <SectionHeading eyebrow={d.walkthrough.eyebrow} title={d.walkthrough.h2} body={d.walkthrough.body} align="center" />
+<Section id="sample-journey">
+  <div class="journey">
+    <div class="journey-intro">
+      <p class="journey-eyebrow">{copy.eyebrow}</p>
+      <h2>{copy.title}</h2>
+      <p class="journey-description">{copy.intro}</p>
+    </div>
 
-  <div class="-mx-5 mt-12 sm:mx-0">
-    <ul class="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
-      {screens.map((screen, i) => (
-        <li class="reveal flex w-[240px] shrink-0 snap-center flex-col items-center lg:w-auto" data-delay={String(i)}>
-          <PhoneMockup locale={locale} screen={screen} />
-          <h3 class="mt-5 font-bold text-slate-900">{d.walkthrough.screens[i]!.title}</h3>
-          <p class="mt-1 max-w-[240px] text-center text-sm text-slate-700">{d.walkthrough.screens[i]!.caption}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="journey-app" data-journey-demo>
+      <div class="app-header">
+        <Logo size={23} />
+        <p>{copy.preview}</p>
+      </div>
+
+      <div class="app-content">
+        <p class="goal-label">{copy.goalLabel}</p>
+        <h3>{copy.goal}</h3>
+
+        <fieldset class="journey-choices">
+          <legend>{copy.choiceLabel}</legend>
+          <div class="choice-grid">
+            {paths.map((path) => (
+              <label class="choice">
+                <input type="radio" name="sample-journey-start" value={path} checked={path === 'solo'} data-journey-choice />
+                <span>{copy.paths[path].label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="journey-outcomes">
+          {paths.map((path) => (
+            <dl class="journey-outcome" data-journey-outcome={path}>
+              <div class="first-step">
+                <dt>{copy.firstStep}</dt>
+                <dd>{copy.paths[path].step}</dd>
+              </div>
+              <div class="mentor-question">
+                <dt>{copy.mentorQuestion}</dt>
+                <dd>{copy.paths[path].question}</dd>
+              </div>
+            </dl>
+          ))}
+        </div>
+        <p class="sr-only" role="status" aria-atomic="true" data-journey-status></p>
+      </div>
+    </div>
   </div>
-
-  <p class="mt-6 text-center text-sm text-slate-700">{d.walkthrough.note}</p>
 </Section>
+
+<script>
+  for (const demo of document.querySelectorAll('[data-journey-demo]')) {
+    const status = demo.querySelector('[data-journey-status]');
+    if (!status) continue;
+
+    demo.addEventListener('change', (event) => {
+      const choice = event.target;
+      if (!(choice instanceof HTMLInputElement) || !choice.matches('[data-journey-choice]')) return;
+
+      const outcome = demo.querySelector(`[data-journey-outcome="${choice.value}"]`);
+      if (!outcome) return;
+
+      status.textContent = Array.from(outcome.children, (detail) => {
+        const label = detail.querySelector('dt')?.textContent;
+        const text = detail.querySelector('dd')?.textContent;
+        return `${label}. ${text}`;
+      }).join(' ');
+    });
+  }
+</script>
+
+<style>
+  .journey {
+    --journey-forest: #193d35;
+    --journey-ivory: #faf6ea;
+    --journey-ochre: #efc783;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding: clamp(1.1rem, 5vw, 4rem);
+    border-radius: 1.5rem;
+    background: radial-gradient(ellipse at 18% 110%, #2d5144, transparent 63%), var(--journey-forest);
+    color: var(--journey-ivory);
+  }
+
+  .journey-intro {
+    padding-inline: clamp(0.35rem, 1vw, 0.75rem);
+  }
+
+  .journey-eyebrow {
+    margin-block-end: 0.85rem;
+    color: var(--journey-ochre);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .journey h2 {
+    max-inline-size: 13ch;
+    font-size: clamp(2rem, 4.1vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .journey-description {
+    max-inline-size: 34ch;
+    margin-block-start: 1rem;
+    color: #e4e6d9;
+    font-size: clamp(0.95rem, 1.55vw, 1.125rem);
+    line-height: 1.75;
+  }
+
+  .journey-app {
+    min-inline-size: 0;
+    border: 1px solid #e8dfcb;
+    border-radius: 1rem;
+    background: #fdfbf4;
+    color: var(--journey-forest);
+    box-shadow: 0 1rem 2rem rgb(15 34 29 / 0.22);
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem clamp(0.85rem, 2.7vw, 1.75rem);
+    border-block-end: 1px solid #e8dfcb;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background: #f4eddd;
+    color: #45554a;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .app-content {
+    padding: clamp(0.85rem, 2.7vw, 1.75rem);
+  }
+
+  .goal-label {
+    margin-block-end: 0.35rem;
+    color: #765223;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .journey h3 {
+    max-inline-size: 31ch;
+    font-size: clamp(1.3rem, 2.5vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .journey-choices {
+    min-inline-size: 0;
+    margin-block-start: 1.3rem;
+  }
+
+  .journey-choices legend {
+    margin-block-end: 0.5rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-block-size: 3rem;
+    padding: 0.6rem clamp(0.55rem, 1.4vw, 0.8rem);
+    border: 1px solid #b7c1b6;
+    border-radius: 0.6rem;
+    color: #2b4138;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+
+  .choice:hover {
+    border-color: #527262;
+    background: #f1f4ec;
+  }
+
+  .choice:has(:checked) {
+    border-color: #54705f;
+    background: #e6ede1;
+    color: var(--journey-forest);
+  }
+
+  .choice:has(:focus-visible) {
+    outline: 2px solid var(--journey-forest);
+    outline-offset: 3px;
+  }
+
+  .choice input {
+    display: grid;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    place-content: center;
+    appearance: none;
+    border: 1px solid #527262;
+    border-radius: 50%;
+    cursor: inherit;
+  }
+
+  .choice input:focus-visible {
+    outline: none;
+  }
+
+  .choice input:checked::before {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--journey-forest);
+    content: '';
+  }
+
+  .journey-outcomes {
+    display: grid;
+    margin-block-start: 1rem;
+  }
+
+  .journey-outcome {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-rows: 1fr auto;
+    gap: 0.75rem;
+    visibility: hidden;
+  }
+
+  .journey-outcome[data-journey-outcome='solo'] {
+    visibility: visible;
+  }
+
+  .journey-app:has(input[value='friend']:checked) .journey-outcome[data-journey-outcome='solo'] {
+    visibility: hidden;
+  }
+
+  .journey-app:has(input[value='friend']:checked) .journey-outcome[data-journey-outcome='friend'] {
+    visibility: visible;
+  }
+
+  .first-step,
+  .mentor-question {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.6rem;
+    background: #f1f4ec;
+  }
+
+  .journey-outcome dt {
+    margin-block-end: 0.2rem;
+    font-size: 0.77rem;
+    font-weight: 700;
+  }
+
+  .journey-outcome dd {
+    color: #354940;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .mentor-question {
+    border-inline-start: 3px solid #c99750;
+    background: #f7eedc;
+  }
+
+  .mentor-question dt {
+    color: #765223;
+  }
+
+  .journey:dir(ltr) h2 {
+    letter-spacing: -0.05em;
+  }
+
+  .journey:dir(ltr) h3 {
+    letter-spacing: -0.03em;
+  }
+
+  .journey:dir(rtl) h2 {
+    max-inline-size: 9em;
+    line-height: 1.35;
+  }
+
+  .journey:dir(rtl) h3 {
+    line-height: 1.5;
+  }
+
+  @media (max-width: 22.5rem) {
+    .choice-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 55rem) {
+    .journey {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .choice input {
+      appearance: auto;
+    }
+
+    .choice input:checked::before {
+      content: none;
+    }
+
+    .choice:has(:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+</style>
