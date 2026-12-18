@@ -1,5 +1,6 @@
 ---
 import { formatNumber, pagePath, t, type Locale } from '@/i18n';
+import { officialSocialLinks } from '@/lib/social-links.mjs';
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -10,6 +11,14 @@ interface Props {
 const { locale, alternate } = Astro.props;
 const d = t(locale);
 const year = new Date().getFullYear();
+const social = officialSocialLinks({
+  Instagram: import.meta.env.PUBLIC_INSTAGRAM_URL,
+  Facebook: import.meta.env.PUBLIC_FACEBOOK_URL,
+  YouTube: import.meta.env.PUBLIC_YOUTUBE_URL,
+  LinkedIn: import.meta.env.PUBLIC_LINKEDIN_URL,
+  TikTok: import.meta.env.PUBLIC_TIKTOK_URL,
+  Telegram: import.meta.env.PUBLIC_TELEGRAM_URL,
+});
 const product = [
   { href: pagePath(locale, 'howItWorks'), label: d.nav.howItWorks },
   { href: pagePath(locale, 'mentors'), label: d.nav.mentors },
@@ -50,6 +59,16 @@ const linkClass = 'footer-link';
       <div>
         <h2 class="mb-3 text-sm font-medium text-[#c2cbbf]">{d.footer.company}</h2>
         <ul class="space-y-2">{company.map((l) => <li><a href={l.href} class={linkClass}>{l.label}</a></li>)}</ul>
+        {social.length > 0 && (
+          <nav aria-label={d.footer.social} class="mt-5">
+            <h2 class="mb-2 text-sm font-medium text-[#c2cbbf]">{d.footer.social}</h2>
+            <ul class="flex flex-wrap gap-x-3">
+              {social.map(({ label, href }) => (
+                <li><a href={href} class="footer-link social-link" rel="noreferrer" data-no-utm><bdi>{label}</bdi></a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
 
       <div>
@@ -75,5 +94,6 @@ const linkClass = 'footer-link';
   .footer-brand { display: inline-flex; gap: .75rem; align-items: center; font-size: clamp(2.5rem,5vw,4.2rem); font-weight: 500; line-height: 1.15; }
   .site-footer h2 { color: #ebc88e; }
   .site-footer :global(.footer-link), .site-footer :global(a[hreflang]) { display: inline-flex; align-items: center; min-height: 2rem; color: #eeeadd; font-size: .92rem; }
+  .site-footer .social-link { min-block-size: 2.75rem; }
   .site-footer a:hover, .site-footer button:hover { text-decoration: underline; text-underline-offset: .3em; }
 </style>
