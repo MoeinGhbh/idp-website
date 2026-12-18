@@ -36,6 +36,18 @@ Copy `.env.example` to `.env` (or set in the build environment).
 | `PUBLIC_WAITLIST_ENDPOINT` | POST endpoint for the waitlist form (prefer same-origin). Must return 2xx only after the email is durably stored. Validate, rate-limit and de-duplicate server-side. |
 | `PUBLIC_CONTACT_EMAIL` | Inbox shown on the contact page. Until set, a `[PLACEHOLDER]` tag is rendered. |
 
+### Official social profiles
+
+Set any of `PUBLIC_INSTAGRAM_URL`, `PUBLIC_FACEBOOK_URL`, `PUBLIC_YOUTUBE_URL`,
+`PUBLIC_LINKEDIN_URL`, `PUBLIC_TIKTOK_URL`, and `PUBLIC_TELEGRAM_URL` in the
+site build environment, then rebuild. Use only confirmed official Raein public
+profile, page, or channel URLs, not a personal handle, platform homepage,
+tracking link, or guessed address. Blank and invalid values are hidden, and the
+footer section is omitted when none are configured. These are plain outbound
+links with no embedded feeds, pixels, or tracking parameters. Check the footer
+on both `/` and `/en/` after any change. Test URL filtering with
+`node --test tests/social-links.test.mjs`.
+
 ### Waitlist request shape
 
 `multipart/form-data` with `email`, `locale` (`fa`/`en`), `website` (honeypot — must be empty) and, when present in the session, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`.
