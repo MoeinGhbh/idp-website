@@ -87,6 +87,8 @@ export interface Dictionary {
   };
 
   walkthrough: {
+    inviteNote: string;
+    inviteLink: string;
     eyebrow: string;
     title: string;
     intro: string;
@@ -140,6 +142,7 @@ export interface Dictionary {
   };
 
   footer: {
+    social: string;
     product: string;
     company: string;
     legal: string;
