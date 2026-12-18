@@ -95,8 +95,8 @@ export const en = {
   hero: {
     eyebrow: 'Personal growth with a mentor',
     h1a: 'One goal.',
-    h1b: 'Two paths.',
-    sub: 'Get to know yourself, choose a goal that matters to you, and work with a Raein mentor to find your next step.',
+    h1b: 'One real step.',
+    sub: 'Get clear on what matters to you and choose one practical step for this week. Rehearse it, try it in real life, and see what happens.',
   },
 
   problem: {
@@ -131,6 +131,8 @@ export const en = {
   },
 
   walkthrough: {
+    inviteNote: 'In this preview, you can draft an invitation and share it with a friend yourself. In-app invitations and a shared room that opens after acceptance are planned, not live.',
+    inviteLink: 'Try drafting an invitation',
     eyebrow: 'Try a sample journey',
     title: 'One goal, two ways to start',
     intro: 'Choose a starting point to see what you could try this week and what your mentor might ask afterward.',
@@ -224,6 +226,7 @@ export const en = {
   },
 
   footer: {
+    social: 'Official Raein channels',
     product: 'Product',
     company: 'Company',
     legal: 'Legal',

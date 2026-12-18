@@ -1,5 +1,5 @@
 ---
-import { t, type Locale } from '@/i18n';
+import { pagePath, t, type Locale } from '@/i18n';
 import Logo from '@/components/Logo.astro';
 import Section from '@/components/Section.astro';
 
@@ -19,6 +19,8 @@ const paths = ['solo', 'friend'] as const;
       <p class="journey-eyebrow">{copy.eyebrow}</p>
       <h2>{copy.title}</h2>
       <p class="journey-description">{copy.intro}</p>
+      <p class="journey-invite-note">{copy.inviteNote}</p>
+      <a class="journey-invite-link" href={pagePath(locale, 'growth-partner')}>{copy.inviteLink}</a>
     </div>
 
     <div class="journey-app" data-journey-demo>
@@ -123,6 +125,27 @@ const paths = ['solo', 'friend'] as const;
     color: #e4e6d9;
     font-size: clamp(0.95rem, 1.55vw, 1.125rem);
     line-height: 1.75;
+  }
+
+  .journey-invite-note {
+    max-inline-size: 41ch;
+    margin-block-start: 1.15rem;
+    color: #e4e6d9;
+    line-height: 1.65;
+  }
+
+  .journey-invite-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--journey-ochre);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .journey-invite-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   .journey-app {
