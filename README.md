@@ -91,3 +91,12 @@ Agent skills installed with `npx skills add <repo> --agent github-copilot`; Copi
 - All layout uses CSS logical properties (`ms-/me-/ps-/pe-/start-/end-`) so components mirror automatically between RTL and LTR.
 - Reveal animations honour `prefers-reduced-motion` and never hide content without JavaScript; the hero is never animated so LCP is unaffected. Lighthouse occasionally samples a card mid-fade and reports a contrast "failure" on inner pages — it is a timing artefact of the 300 ms fade, not a real contrast issue (all text passes 4.5:1 at full opacity).
 - Raein is positioned as a personal-growth/mentorship tool, **not** a medical or mental-health service; keep copy free of health claims, invented testimonials, ratings or user counts.
+
+## Pilot downloads
+
+The web button points to https://app.raein.app/ and includes iPhone home-screen
+instructions. Only set PUBLIC_TESTFLIGHT_URL after testing the Apple invitation.
+PUBLIC_ANDROID_APK_URL and PUBLIC_ANDROID_APK_SHA256 must come from the same
+verified release. Use the app repository's S3 publication tool with a private
+origin and a stable HTTPS distribution. Never publish a debug APK or an iOS
+development archive here. Check both locales after building.
